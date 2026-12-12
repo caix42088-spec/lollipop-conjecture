@@ -1,0 +1,3 @@
+# Keep source files and transcripts byte-identical to SHA256SUMS.txt on checkout.
+* -text
+*.pdf binary
