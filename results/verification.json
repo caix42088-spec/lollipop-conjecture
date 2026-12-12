@@ -1,0 +1,529 @@
+{
+  "python": "3.14.6",
+  "sha256": {
+    "optimizer.py": "de46938bfdb7bd8574adfd9f969269118b84137dec3c8894045d8f7723e7e420",
+    "verify.py": "8559b5ef83ff72fa8b8453c9794e98ad1f87dcfe69e484945ee12fc2f2763626",
+    "check.py": "0555614727765b308d7bceb69c7cdcb154b57e776c47efd67533de09478c81dd",
+    "proof/bernstein.py": "18e4593c7c9ef06213353eb54d361c659df0b5cadf1d27aaa5887d1a2f527abb",
+    "proof/finite.py": "6421e36001ca0bd915137575398adb9868c62bc291fdd93b68b27f73afbe90a2",
+    "proof/large.py": "6b5797e07c400f30fa4e34cce09bebba234bf8d2b008ce4d5aae4a6946a676e4",
+    "proof/resistance.py": "b3e8709fbe1946370e3a86123bdc214a046b1b6091b360a29a5b752fa176a053",
+    "proof/small.py": "a4e1f3ea70b9ad69480a35a0cd29ed54e1e6c31eb9aa9d295a92cc926e9e805d",
+    "scripts/audit_all.c": "a00933efc58cf74c52601cd21fc0ddde66c4727f07399d2cc1014ca14a95905a",
+    "scripts/audit_header.py": "794b2e1e67a6ef8308226b05943ba19322e6cbf28d434b8194d2c248b9424e69",
+    "scripts/build_domain.py": "96a7fb70da98f6c17e078994d547d871ab245e2813710ee7b56bfd4f7030962b",
+    "scripts/build_geng.py": "66c0f6009f718112695e49bc286749a3f72a5a762ff988787f48111b09578bc3",
+    "scripts/check_audit.py": "243a36719a8157a575e424b45f010f722e9daae288b20d67f3332ea2b230abb1",
+    "scripts/check_boxes.py": "ed2d7a191b31bd057deb15ab8a83110b7075a67e861080f14a7b5b6842e01117",
+    "scripts/check_census.py": "dc38a8db6e17c19fe488ad2d4f1f4bff078b3d72444dcd4977f39cdcc799963b",
+    "scripts/check_finite.c": "5c6345fd0b36d5822fb91be7246765a2d9ff4a044b0d087a8ea32ba294a63eb8",
+    "scripts/check_optimizer.py": "88fb401bf3643fb101d69ff477a36a1030d54a22a68a1c1042df51d6d171e5b9",
+    "scripts/ht_enum.c": "507a12583b7b3c260aa0b686b8d07bb33770767fee1f7e262445ef314bd24773",
+    "scripts/run_audit.py": "75b7112d5ca18c0a8359267c7ae8112ef1340db6960828b91aabf15463643425",
+    "scripts/run_enum.py": "79a486630a1f3e2e6b035f7142c3488d9192ae1273a05e4b9cb4fa6516bc3a12",
+    "lean/Blocks.lean": "62499d76ef3e2b314e9136a94424bf4673863488b1fb9cc0eda708a3c7aa3904",
+    "lean/Clique.lean": "a0d03a9dc4b4e8980515f8a5c45aed47ec39d4d78fdbb8a5ec4f44dc250cdbd6",
+    "lean/Comparison.lean": "e0f269cd4912b95237319ed894ad0e0568bb0694e63650b1e87bd431bd8a3485",
+    "lean/Diameter.lean": "83fce7cc06a792b35663ef771c1eecb18c53bb78f72ad98ad72621e034446a40",
+    "lean/Domain.lean": "9f68c352ee1715186dcd2c7fd87890a1c174eb4458b30d75b1becd49b7f9e1b9",
+    "lean/Exterior.lean": "e59c2911db667a2dcaa7ac5cae24d133ecc1739dc53fe8489a48ea9a894efcdb",
+    "lean/Flow.lean": "84368e4baba4389200ccd3a58abb1cd79c3458583b2e05699f361cf9795b3f6d",
+    "lean/Local.lean": "3717774b3d1749162a7ba6af48c46ccc024cb7c45b9546752cd4dd10f769d93d",
+    "lean/Network.lean": "611d9c24124183867f70f4c3c6740074b44e2c4163ba78199863f9246911aef8",
+    "lean/Optimizer.lean": "8eb799bee68f59cb2d1447d62484ec8ce63a1afd773f8044d2e6d0a1c93c70b9",
+    "lean/Reduction.lean": "8f8462694978c4a88f741b1ded033b8600971b9198b92e8192ae9bcc3f6de31c"
+  },
+  "unbounded_boxes": [
+    {
+      "check": "lollipop lower",
+      "leaves": 1,
+      "depth": 0
+    },
+    {
+      "check": "small block, long exterior",
+      "leaves": 1,
+      "depth": 0
+    },
+    {
+      "check": "left, small deficit",
+      "leaves": 12,
+      "depth": 11
+    },
+    {
+      "check": "left, large deficit",
+      "leaves": 1,
+      "depth": 0
+    },
+    {
+      "check": "right, small deficit",
+      "leaves": 1,
+      "depth": 0
+    },
+    {
+      "check": "right, large deficit",
+      "leaves": 8,
+      "depth": 4
+    },
+    {
+      "check": "middle, small deficit",
+      "leaves": 4,
+      "depth": 3
+    },
+    {
+      "check": "middle, large deficit",
+      "leaves": 8,
+      "depth": 6
+    },
+    {
+      "check": "near, small deficit",
+      "leaves": 1,
+      "depth": 0
+    }
+  ],
+  "fixed_interpolation_boxes": {
+    "lollipop lower": "positive",
+    "tail": "positive",
+    "left small": [
+      [
+        0,
+        505,
+        0,
+        20,
+        "quadratic"
+      ],
+      [
+        0,
+        505,
+        20,
+        100,
+        "quadratic"
+      ],
+      [
+        505,
+        520,
+        0,
+        20,
+        "negative slope"
+      ],
+      [
+        505,
+        520,
+        20,
+        100,
+        "quadratic"
+      ]
+    ],
+    "left large": [
+      [
+        0,
+        520,
+        100,
+        1000,
+        "quadratic"
+      ]
+    ],
+    "right small": [
+      [
+        600,
+        1000,
+        0,
+        100,
+        "negative slope"
+      ]
+    ],
+    "right large": [
+      [
+        600,
+        700,
+        100,
+        350,
+        "negative slope"
+      ],
+      [
+        600,
+        700,
+        350,
+        550,
+        "quadratic"
+      ],
+      [
+        600,
+        700,
+        550,
+        750,
+        "quadratic"
+      ],
+      [
+        600,
+        700,
+        750,
+        1000,
+        "quadratic"
+      ],
+      [
+        700,
+        900,
+        100,
+        350,
+        "negative slope"
+      ],
+      [
+        700,
+        900,
+        350,
+        550,
+        "negative slope"
+      ],
+      [
+        700,
+        900,
+        550,
+        750,
+        "quadratic"
+      ],
+      [
+        700,
+        900,
+        750,
+        1000,
+        "quadratic"
+      ],
+      [
+        900,
+        1000,
+        100,
+        350,
+        "negative slope"
+      ],
+      [
+        900,
+        1000,
+        350,
+        550,
+        "negative slope"
+      ],
+      [
+        900,
+        1000,
+        550,
+        750,
+        "negative slope"
+      ],
+      [
+        900,
+        1000,
+        750,
+        1000,
+        "quadratic"
+      ]
+    ],
+    "middle small": [
+      [
+        520,
+        540,
+        60,
+        100,
+        "quadratic"
+      ],
+      [
+        540,
+        600,
+        60,
+        100,
+        "negative slope"
+      ]
+    ],
+    "middle large": [
+      [
+        520,
+        570,
+        100,
+        320,
+        "quadratic"
+      ],
+      [
+        520,
+        570,
+        320,
+        1000,
+        "quadratic"
+      ],
+      [
+        570,
+        600,
+        100,
+        320,
+        "negative slope"
+      ],
+      [
+        570,
+        600,
+        320,
+        1000,
+        "quadratic"
+      ]
+    ],
+    "near": [
+      [
+        520,
+        600,
+        0,
+        60,
+        "near"
+      ]
+    ]
+  },
+  "small_orders": [
+    {
+      "n": 6,
+      "target": "224",
+      "p": 4,
+      "low_ranks": [
+        0,
+        1,
+        2
+      ],
+      "cores": [],
+      "cliques": [
+        4
+      ],
+      "tested_graphs_including_duplicates": 336,
+      "solved_systems_graphs": 336
+    },
+    {
+      "n": 7,
+      "target": "933/2",
+      "p": 4,
+      "low_ranks": [
+        0,
+        1
+      ],
+      "cores": [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "cliques": [
+        4
+      ],
+      "tested_graphs_including_duplicates": 356,
+      "solved_systems_graphs": 337
+    },
+    {
+      "n": 8,
+      "target": "4354/5",
+      "p": 5,
+      "low_ranks": [
+        0,
+        1
+      ],
+      "cores": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "cliques": [
+        4,
+        5
+      ],
+      "tested_graphs_including_duplicates": 1136,
+      "solved_systems_graphs": 916
+    },
+    {
+      "n": 9,
+      "target": "7632/5",
+      "p": 5,
+      "low_ranks": [
+        1
+      ],
+      "cores": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "cliques": [
+        5
+      ],
+      "tested_graphs_including_duplicates": 8036,
+      "solved_systems_graphs": 5368
+    },
+    {
+      "n": 10,
+      "target": "7595/3",
+      "p": 6,
+      "low_ranks": [
+        1,
+        2
+      ],
+      "cores": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "cliques": [
+        5,
+        6
+      ],
+      "tested_graphs_including_duplicates": 88740,
+      "solved_systems_graphs": 10965
+    }
+  ],
+  "finite_block_comparison": {
+    "tail_bins": 629,
+    "N_h_pairs": 23797,
+    "N_h_ell_triples": 105657930,
+    "basic_bins": 186163,
+    "clique_reductions": 265,
+    "refined_points": 435505
+  },
+  "all_directions_6_to_120": 7130,
+  "optimizer_11_to_3000": 2252965,
+  "geng_histograms_6_to_11": [
+    {
+      "n": 6,
+      "order_and_size_match": true,
+      "connected": 112,
+      "all_unlabeled": 156,
+      "sizes_checked": 11
+    },
+    {
+      "n": 7,
+      "order_and_size_match": true,
+      "connected": 853,
+      "all_unlabeled": 1044,
+      "sizes_checked": 16
+    },
+    {
+      "n": 8,
+      "order_and_size_match": true,
+      "connected": 11117,
+      "all_unlabeled": 12346,
+      "sizes_checked": 22
+    },
+    {
+      "n": 9,
+      "order_and_size_match": true,
+      "connected": 261080,
+      "all_unlabeled": 274668,
+      "sizes_checked": 29
+    },
+    {
+      "n": 10,
+      "order_and_size_match": true,
+      "connected": 11716571,
+      "all_unlabeled": 12005168,
+      "sizes_checked": 37
+    },
+    {
+      "n": 11,
+      "order_and_size_match": true,
+      "connected": 1006700565,
+      "all_unlabeled": 1018997864,
+      "sizes_checked": 46
+    }
+  ],
+  "saved_enumeration_records": {
+    "graphs": 11989733,
+    "block_instances": 14488303,
+    "bridges": 2387406,
+    "tested_telescope": 11985811,
+    "resistance_profiles": 24201794,
+    "directed_equations": 1073950888,
+    "runner_up": [
+      "223",
+      "432",
+      "842",
+      "1470",
+      "2443"
+    ]
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "Blocks.lean": [
+      "'Lollipop.Blocks.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Blocks.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Blocks.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Blocks.smaller_rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Clique.lean": [
+      "'Lollipop.Clique.equality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Clique.branch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Clique.outward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Comparison.lean": [
+      "'Lollipop.Comparison.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Comparison.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Comparison.many_missing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Comparison.small_missing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Comparison.clique_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Diameter.lean": [
+      "'Lollipop.Diameter.chords' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Diameter.gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Diameter.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Diameter.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Domain.lean": [
+      "'Lollipop.Domain.outside_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Domain.near_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Exterior.lean": [
+      "'Lollipop.Exterior.long_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Exterior.tail_target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Exterior.rounded_target' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Flow.lean": [
+      "'Lollipop.Flow.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Flow.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Flow.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Flow.convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Flow.hit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Local.lean": [
+      "'Lollipop.Local.Qstep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Local.merge_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Local.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Local.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Network.lean": [
+      "'Lollipop.Network.max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Optimizer.lean": [
+      "'Lollipop.unique_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.small_values' does not depend on any axioms"
+    ],
+    "Reduction.lean": [
+      "'Lollipop.Reduction.improved_deduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Reduction.half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Reduction.tail_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Reduction.beta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lollipop.Reduction.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "independent_c_full_scan": "ok: 105657930 triples, 435505 gaps refined, 265 clique cases, 487344 tails, 33983 block and 22562 connected states",
+  "status": "all requested checks passed"
+}

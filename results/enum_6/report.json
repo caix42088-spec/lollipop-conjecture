@@ -1,0 +1,32 @@
+{
+  "n": 6,
+  "total": 112,
+  "pruned_distance": 4,
+  "pruned_parallel": 38,
+  "exact": 70,
+  "best_lollipop": "224",
+  "q": 4,
+  "at_or_above": [
+    {
+      "part": 0,
+      "edges": 8,
+      "score": "224",
+      "graph6": "EQjg",
+      "is_best_lollipop": true
+    }
+  ],
+  "hist_by_edge_count": {
+    "5": 6,
+    "6": 13,
+    "7": 19,
+    "8": 22,
+    "9": 20,
+    "10": 14,
+    "11": 9,
+    "12": 5,
+    "13": 2,
+    "14": 1,
+    "15": 1
+  },
+  "parts": 1
+}

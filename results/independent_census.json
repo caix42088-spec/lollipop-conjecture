@@ -1,0 +1,44 @@
+[
+  {
+    "n": 6,
+    "order_and_size_match": true,
+    "connected": 112,
+    "all_unlabeled": 156,
+    "sizes_checked": 11
+  },
+  {
+    "n": 7,
+    "order_and_size_match": true,
+    "connected": 853,
+    "all_unlabeled": 1044,
+    "sizes_checked": 16
+  },
+  {
+    "n": 8,
+    "order_and_size_match": true,
+    "connected": 11117,
+    "all_unlabeled": 12346,
+    "sizes_checked": 22
+  },
+  {
+    "n": 9,
+    "order_and_size_match": true,
+    "connected": 261080,
+    "all_unlabeled": 274668,
+    "sizes_checked": 29
+  },
+  {
+    "n": 10,
+    "order_and_size_match": true,
+    "connected": 11716571,
+    "all_unlabeled": 12005168,
+    "sizes_checked": 37
+  },
+  {
+    "n": 11,
+    "order_and_size_match": true,
+    "connected": 1006700565,
+    "all_unlabeled": 1018997864,
+    "sizes_checked": 46
+  }
+]

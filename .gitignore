@@ -1,0 +1,17 @@
+# Local build tools, verification runs and generated files
+.work/
+tmp/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.exe
+*.o
+*.obj
+*.zip
+.env
+.env.*
+.venv/
+.DS_Store
+Thumbs.db
+results/my_run.json

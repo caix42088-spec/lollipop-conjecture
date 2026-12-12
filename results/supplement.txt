@@ -1,0 +1,6 @@
+All identities and numerical comparisons in the analytic supplement passed.
+x 0 13/25 v 0 1 outside 2312 boxes, depth 27
+x 3/5 1 v 0 1 outside 4818 boxes, depth 23
+x 13/25 3/5 v 3/50 1 outside 5280 boxes, depth 22
+x 13/25 3/5 v 0 3/50 near 34 boxes, depth 12
+All preliminary tests and 12444 closed boxes passed.

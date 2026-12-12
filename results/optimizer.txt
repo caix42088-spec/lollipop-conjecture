@@ -1,0 +1,2 @@
+all directions, 6..120: 7130
+outward region and adjacent identities, 11..3000: 2252965

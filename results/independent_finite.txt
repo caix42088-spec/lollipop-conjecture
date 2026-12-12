@@ -1,0 +1,1 @@
+ok: 105657930 triples, 435505 gaps refined, 265 clique cases, 487344 tails, 33983 block and 22562 connected states

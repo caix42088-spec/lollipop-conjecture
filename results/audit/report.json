@@ -1,0 +1,140 @@
+[
+  {
+    "n": 6,
+    "parts": 1,
+    "graphs": 112,
+    "block_instances": 217,
+    "bridges": 104,
+    "tested_telescope": 74,
+    "resistance_profiles": 226,
+    "directed_equations": 3360,
+    "maximum": {
+      "score": "224",
+      "count": 1,
+      "example": "EQjg",
+      "bridges": 2,
+      "lollipop_p": [
+        4
+      ]
+    },
+    "runner_up": {
+      "score": "223",
+      "count": 1,
+      "example": "ECZ?",
+      "bridges": 5,
+      "lollipop_p": [
+        2
+      ]
+    }
+  },
+  {
+    "n": 7,
+    "parts": 1,
+    "graphs": 853,
+    "block_instances": 1526,
+    "bridges": 619,
+    "tested_telescope": 809,
+    "resistance_profiles": 1814,
+    "directed_equations": 35826,
+    "maximum": {
+      "score": "933/2",
+      "count": 1,
+      "example": "FCdeo",
+      "bridges": 3,
+      "lollipop_p": [
+        4
+      ]
+    },
+    "runner_up": {
+      "score": "432",
+      "count": 1,
+      "example": "FCde_",
+      "bridges": 3,
+      "lollipop_p": []
+    }
+  },
+  {
+    "n": 8,
+    "parts": 1,
+    "graphs": 11117,
+    "block_instances": 17373,
+    "bridges": 5688,
+    "tested_telescope": 11005,
+    "resistance_profiles": 23370,
+    "directed_equations": 622552,
+    "maximum": {
+      "score": "4354/5",
+      "count": 1,
+      "example": "GCdcus",
+      "bridges": 3,
+      "lollipop_p": [
+        5
+      ]
+    },
+    "runner_up": {
+      "score": "842",
+      "count": 1,
+      "example": "GCQRDg",
+      "bridges": 4,
+      "lollipop_p": [
+        4
+      ]
+    }
+  },
+  {
+    "n": 9,
+    "parts": 1,
+    "graphs": 261080,
+    "block_instances": 352777,
+    "bridges": 85064,
+    "tested_telescope": 260793,
+    "resistance_profiles": 535426,
+    "directed_equations": 18797760,
+    "maximum": {
+      "score": "7632/5",
+      "count": 1,
+      "example": "HCQRCit",
+      "bridges": 4,
+      "lollipop_p": [
+        5
+      ]
+    },
+    "runner_up": {
+      "score": "1470",
+      "count": 1,
+      "example": "HCdcsvZ",
+      "bridges": 3,
+      "lollipop_p": [
+        6
+      ]
+    }
+  },
+  {
+    "n": 10,
+    "parts": 24,
+    "graphs": 11716571,
+    "block_instances": 14116410,
+    "bridges": 2295931,
+    "tested_telescope": 11713130,
+    "resistance_profiles": 23640958,
+    "directed_equations": 1054491390,
+    "maximum": {
+      "score": "7595/3",
+      "count": 1,
+      "example": "ICQRCiTlW",
+      "bridges": 4,
+      "lollipop_p": [
+        6
+      ]
+    },
+    "runner_up": {
+      "score": "2443",
+      "count": 1,
+      "example": "I?aJAaKjG",
+      "bridges": 5,
+      "lollipop_p": [
+        5
+      ]
+    }
+  }
+]
