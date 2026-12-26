@@ -1,0 +1,1 @@
+'Lollipop.Census.batch0' depends on axioms: [propext, Quot.sound]

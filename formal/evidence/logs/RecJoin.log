@@ -1,0 +1,2 @@
+'Lollipop.RecSpec.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.RecSpec.block' depends on axioms: [propext, Classical.choice, Quot.sound]

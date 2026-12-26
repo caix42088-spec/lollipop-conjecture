@@ -1,0 +1,4 @@
+'Lollipop.Network.hitting_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Network.unitCurrent_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Network.max_bound_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Network.foster' depends on axioms: [propext, Classical.choice, Quot.sound]

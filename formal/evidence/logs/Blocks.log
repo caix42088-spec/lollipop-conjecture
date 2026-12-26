@@ -1,0 +1,4 @@
+'Lollipop.Blocks.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Blocks.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Blocks.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Blocks.smaller_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

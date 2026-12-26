@@ -1,0 +1,5 @@
+'Lollipop.Rank.Near.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.exclude_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.exclude_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.clique_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.deleted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Core.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.core_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

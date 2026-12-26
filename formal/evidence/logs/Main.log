@@ -1,0 +1,5 @@
+'Lollipop.Census.localization_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.explicit_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.expected_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.expectation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.from_first_arrivals' depends on axioms: [propext, Classical.choice, Quot.sound]

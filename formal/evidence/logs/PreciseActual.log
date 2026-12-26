@@ -1,0 +1,2 @@
+'Lollipop.PreciseGrid.range_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.PreciseGrid.split_live' depends on axioms: [propext, Quot.sound]

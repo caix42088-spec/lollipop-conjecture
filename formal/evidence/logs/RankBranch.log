@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Forest.no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.large_tight' depends on axioms: [propext, Classical.choice, Quot.sound]

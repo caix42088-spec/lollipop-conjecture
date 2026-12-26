@@ -1,0 +1,3 @@
+'Lollipop.Census.Expansion.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.Expansion.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.Expansion.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]

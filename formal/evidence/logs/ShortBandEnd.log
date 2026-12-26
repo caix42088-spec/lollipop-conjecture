@@ -1,0 +1,1 @@
+'Lollipop.Assembly.shortband_finish' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Lollipop.Assembly.Clip.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Clip.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Clip.dense_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

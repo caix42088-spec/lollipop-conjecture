@@ -1,0 +1,3 @@
+'Lollipop.Assembly.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.block_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.representative' depends on axioms: [propext, Classical.choice, Quot.sound]

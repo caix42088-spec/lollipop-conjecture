@@ -1,0 +1,2 @@
+'Lollipop.Assembly.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Lollipop.Graph.PathHit.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.step_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.hitting_formula' depends on axioms: [propext, Classical.choice, Quot.sound]

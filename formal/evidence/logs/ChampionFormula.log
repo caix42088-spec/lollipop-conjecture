@@ -1,0 +1,3 @@
+'Lollipop.Census.winner_equation3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.maximum_equation3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.six_equation3' depends on axioms: [propext, Classical.choice, Quot.sound]

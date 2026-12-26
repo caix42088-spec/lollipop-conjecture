@@ -1,0 +1,2 @@
+'Lollipop.PreciseGrid.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.PreciseGrid.broad' depends on axioms: [propext, Classical.choice, Quot.sound]

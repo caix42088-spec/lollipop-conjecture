@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Forest.Hole.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.Hole.root_le_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

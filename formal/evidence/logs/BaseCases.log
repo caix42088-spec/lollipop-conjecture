@@ -1,0 +1,2 @@
+'Lollipop.Census.order8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.base_cases' depends on axioms: [propext, Classical.choice, Quot.sound]

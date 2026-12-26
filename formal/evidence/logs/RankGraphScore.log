@@ -1,0 +1,3 @@
+'Lollipop.Graph.PathHit.Correction.HT_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.Correction.HT_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.Correction.actual_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]

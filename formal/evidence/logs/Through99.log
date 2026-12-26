@@ -1,0 +1,3 @@
+'Lollipop.Assembly.mid_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.localization99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.order99' depends on axioms: [propext, Classical.choice, Quot.sound]

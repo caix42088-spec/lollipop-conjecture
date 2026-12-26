@@ -1,0 +1,2 @@
+'Lollipop.Assembly.segment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173C55}
+\definecolor{ocean}{HTML}{00675E}
+\definecolor{muted}{HTML}{465B68}
+\definecolor{hot}{HTML}{AB481F}
+\hypersetup{colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,
+ pdftitle={The lollipop conjecture and the second-largest hitting time index},
+ pdfauthor={Shiyuan and Shian},pdfsubject={Extremal graphs for simple random walks},
+ pdfkeywords={hitting time index, lollipop graph, random walk, effective resistance, Lean 4}}
+\newcommand{\running}{Extremal graphs for the hitting time index}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Shiyuan and Shian}
+\fancyhead[R]{\small\sffamily\color{muted}\running}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[2]{\sbox{\formula}{$\displaystyle #2$}%
+ \ifdim\wd\formula>#1\resizebox{#1}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\newcommand{\piece}[3]{%
+ \clearpage\renewcommand{\running}{#2}\phantomsection\label{#1}%
+ \pdfbookmark[0]{#2}{#1-start}%
+ {\noindent\color{ocean}\sffamily\bfseries\large #2\par}
+ \vspace{3pt}{\noindent\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}}
+\newcommand{\dotnode}[2]{\put(#1,#2){\circle*{4.6}}}
+\newcommand{\modelgraph}[1]{%
+ \setlength{\unitlength}{1.07pt}%
+ \begin{picture}(148,54)(-5,-27)
+ \linethickness{.9pt}\color{ink}
+ \put(0,0){\line(1,1){23}}\put(0,0){\line(1,-1){23}}
+ \put(23,-23){\line(1,1){23}}\put(23,-23){\line(0,1){46}}
+ \put(0,0){\line(1,0){46}}
+ \ifnum#1=1\color{hot}\linethickness{1.65pt}\put(23,23){\line(1,-1){23}}\fi
+ \color{ink}\dotnode{0}{0}\dotnode{23}{23}\dotnode{23}{-23}
+ \color{ocean}\linethickness{1.2pt}\put(46,0){\line(1,0){90}}
+ \dotnode{76}{0}\dotnode{106}{0}\dotnode{136}{0}
+ \color{hot}\dotnode{46}{0}\put(48,6){\small$r$}
+ \end{picture}}
+\title{The lollipop conjecture and the second-largest hitting time index}
+\author{Shiyuan \and Shian}
+\date{26 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Abstract and results}{abstract}
+\begin{center}
+{\sffamily\small\bfseries\color{ocean} GRAPH THEORY \quad / \quad RANDOM WALKS \quad / \quad FORMAL PROOFS\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{ink}The lollipop conjecture and the\\[4pt] second-largest hitting time index\par}
+\vspace{12pt}
+{\large Shiyuan \quad and \quad Shian\par}
+\smallskip
+{\small\color{muted}Shian is Shiyuan's AI agent, powered by OpenAI Codex.\par}
+{\small\color{muted}26 December 2026 \quad $\cdot$ \quad Preprint\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+For a finite connected simple graph, the hitting time index sums the larger of the two directed mean hitting times over each unordered pair of vertices. We prove the lollipop conjecture and determine the two highest scoring isomorphism classes for every order $n\ge 6$. The unique maximizer is a clique with a path attached at one vertex. Among graphs outside this family, the unique maximizer is obtained by deleting a clique edge incident to the attachment vertex of an appropriate lollipop. This graph ranks second overall for a set of orders of natural density $(14-\sqrt{21})/35$. We give integer rules for all three extremizers and identify a zero-density case consisting of three orbits of one linear recurrence. A block decomposition and effective resistance estimates reduce the comparison to exact inequalities and finite certificates. A Lean 4 proof derives the three bounds and all equality cases from first-arrival probabilities.
+\end{abstract}
+\medskip
+{\color{ink}\large\bfseries\noindent What changes at second place?\par}
+\smallskip
+\noindent Write $L(n,p)$ for a clique of order $p$ with a path of $n-p$ edges attached at $r$.
+Deleting one clique edge at $r$ gives $D(n,p)$. At order seven the highlighted edge separates the first two places.
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{30pt}}c@{}}
+\modelgraph{1} & \modelgraph{0}\\[3pt]
+$L(7,4)\quad HT=933/2$ & $D(7,4)\quad HT=432$
+\end{tabular}
+\end{center}
+\noindent At order eight another lollipop takes second place. The last two columns illustrate why excluding the maximizer and excluding the whole family lead to different problems. The first argument $n$ is suppressed.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Order & Maximum & Runner-up & Best outside the family\\
+\midrule
+6 & $L_4\ (224)$ & $L_2\ (223)$ & $D_4\ (213)$\\
+7 & $L_4\ (933/2)$ & $D_4\ (432)$ & $D_4\ (432)$\\
+8 & $L_5\ (4354/5)$ & $L_4\ (842)$ & $D_5\ (825)$\\
+16 & $L_9\ (222196/9)$ & $L_{10}\ (120804/5)$ & $D_9\ (24143)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent{\color{muted}\small\sffamily
+\hyperref[partI]{I.\ Maximum}\enspace \pageref{partI}\hfill
+\hyperref[partII]{II.\ Second place}\enspace \pageref{partII}\hfill
+\hyperref[partIII]{III.\ Lean proof}\enspace \pageref{partIII}\hfill
+\hyperref[refs]{References}\enspace \pageref{refs}\par}
+
+\piece{partI}{Part I. The maximum}{The maximizing lollipop}
+
+
+\pdfbookmark[1]{1 The problem and the result}{one1}
+\section*{\color{ink}1\enspace The problem and the result}
+
+Let $G$ be a finite connected undirected simple graph on $n$ vertices and $m$ edges. Write $H(u,v)$ for the expected number of steps a simple random walk started at $u$ takes to reach $v$ for the first time. Define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+M_H(u,v)=\max\{H(u,v),H(v,u)\},\qquad
+HT(G)=\sum_{\{u,v\}\in\binom{V(G)}2} M_H(u,v).
+}
+\end{equation*}
+Thus $HT(G)/\binom n2$ measures mean delay when one samples an unordered pair uniformly and takes the slower direction in expectation. Let $L(n,p)$ be the graph obtained by attaching a path of $t=n-p$ edges to a vertex of the complete graph $K_p$.
+
+\href{https://arxiv.org/pdf/2611.34295\#page=9}{Palacios, Tamura, Wiberg and Petojevi\'c (Section 3)} observed that $HT(L(6,4))=224>223=HT(P_6)$ and tested global optimality of lollipops through order ten. They left the higher orders open. The \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-05-op-2435/}{AFTD project (OP-2435)} reports the leading quintic term and an additive $2n^4$ bound on the loss from restricting to lollipops. \href{https://airr.science/papers/ARR-2026-05T59Z1S1H880ATK/versions/v2/}{Eriksson (Sections 2 and 3)} also discusses exact lollipop hitting times, the asymptotic clique fraction and the leading constant for the global maximum. We derive the required formulas independently. Our goal is an exact comparison and an equality characterization at each order.
+
+\textbf{Theorem.} For every integer $n\ge6$, the unique maximizer of $HT$ up to isomorphism is $L(n,p_*)$. Set
+\begin{equation*}
+\fitmath{.985\linewidth}{
+a=\frac{1+\sqrt{21}}{10},\qquad k=\lfloor an\rfloor,
+}
+\end{equation*}
+\begin{equation*}
+\fitmath{.985\linewidth}{
+g(n,p)=2n^3(p-1)+n(-12p^3+6p^2+10p+2)
++10p^4-4p^3-7p^2-11p-12.
+}
+\end{equation*}
+The optimal clique size is
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\boxed{p_*=k+\mathbf 1_{\{g(n,k)\ge0\}}.}
+}\tag{1}
+\end{equation*}
+The maximum value is given by (3). Compute $k$ by integer division of $n+\lfloor\sqrt{21n^2}\rfloor$ by 10.
+
+\subsection*{\color{ink}Outline}
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{1.}Assign a path budget to each branch of a rooted block tree. A superadditivity inequality absorbs the contributions of pairs in different branches.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{2.}Charge the loss caused by each nonbridge block against that budget. Averaging the losses per unit of cycle rank leaves one block to consider. Its bound is a concave quadratic in the total cycle rank of the graph.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{3.}Derive resistance estimates for this block. Bound small blocks by a finite exact recursion and a uniform estimate for long exteriors. For large blocks certify polynomial signs on closed boxes and compare directly with a clique in the remaining region.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{4.}Show that the only possible extremizers have a single clique block and that any branching outside it causes strict loss. Optimize the resulting lollipop score by first differences.
+
+Throughout, $N=n-1$, $C(j)=j(j-1)/2$ and $L=m-N$ is the cycle rank. We use $L(n,p)$ with two arguments for the graph.
+
+\pdfbookmark[1]{2 Hitting times and effective resistance}{one35}
+\section*{\color{ink}2\enspace Hitting times and effective resistance}
+
+Give every edge unit resistance. For distinct $u,v$, let $\phi$ be the potential produced by a unit current from $u$ to $v$ with $\phi(v)=0$, and let $R=R(u,v)=\phi(u)$. Write $\mathcal L$ for the Laplacian and $d_i$ for the vertex degrees. The first-step equations give $(\mathcal L H(\cdot,v))(i)=d_i$ for $i\ne v$. Pair these equations with $\phi$ and use $\mathcal L\phi=e_u-e_v$ and symmetry to get
+\begin{equation*}
+\fitmath{.985\linewidth}{
+H(u,v)=\sum_i d_i\phi_i,\qquad H(u,v)+H(v,u)=2mR .
+}
+\end{equation*}
+For the second identity use the reversed potential $R-\phi$. In particular, if $uv$ is a bridge and its deletion leaves $e$ edges on the $u$ side, then $H(u,v)=2e+1$.
+
+\textbf{Lemma 1.} If there are $b$ edge-disjoint paths from $u$ to $v$, then
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\min\{H(u,v),H(v,u)\}\ge b^2 R(u,v)^2 .
+}\tag{2}
+\end{equation*}
+\textbf{Proof.} The maximum principle gives $0\le\phi_i\le R$. For $e=ij$ write $w_e=\phi_i+\phi_j$ and $s_e=|\phi_i-\phi_j|$. Then
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sum_e w_e=H(u,v),\qquad
+\sum_e w_es_e^2=\sum_{ij\in E}(\phi_i^2-\phi_j^2)(\phi_i-\phi_j)
+=\sum_i\phi_i^2(\mathcal L\phi)_i=R^2.
+}
+\end{equation*}
+On each path the sum of $w_es_e=|\phi_i^2-\phi_j^2|$ is at least $R^2$. Summing over the edge-disjoint paths gives $\sum_e w_es_e\ge bR^2$. Hence
+\begin{equation*}
+\fitmath{.985\linewidth}{
+0\le\sum_e w_e(1-bs_e)^2
+=H(u,v)-2b\sum_e w_es_e+b^2R^2\le H(u,v)-b^2R^2 .
+}
+\end{equation*}
+Reverse the terminals for the second direction. $\square$
+
+Let $K(G)=\sum_{\{i,j\}}R(i,j)$ be the Kirchhoff index. Use (2) with $b=1$ and Cauchy-Schwarz to obtain
+\begin{equation*}
+\fitmath{.985\linewidth}{
+HT(G)\le 2mK(G)-K(G)^2/C(n).
+}
+\end{equation*}
+This quadratic increases on $0\le K(G)\le W(P_n)=(n^3-n)/6$, since $m\ge n-1$. Here $W$ is the sum of graph distances over unordered pairs. Sending current on a shortest path gives $K(G)\le W(G)$. Passing to a spanning tree can only increase $W$. Deleting a leaf from a tree of order $n$ costs at most $C(n)$ in the sum, since the $j$th smallest positive distance from that leaf is at most $j$. Induction gives $W(G)\le W(P_n)$.
+
+\subsection*{\color{ink}The lollipop value}
+
+Put
+\begin{equation*}
+\fitmath{.985\linewidth}{
+S_j=\sum_{i=1}^j i(n-i)=\frac{j(j+1)(3n-2j-1)}6,\qquad
+Q_j=\sum_{i=1}^j(2i-1)i(n-i).
+}
+\end{equation*}
+For $p=h+1$, $t=n-p$ and $m_0=C(p)+t$, if $C(p)-t+1\ge2t/p$ then
+\begin{equation*}
+\fitmath{.865\linewidth}{
+Z(n,p)=HT(L(n,p))=2m_0 S_t-Q_t+hC(p)+t h^2+\frac{t h(p+2)}p .
+}\tag{3}
+\end{equation*}
+Indeed, the bridge with $i$ vertices beyond it costs $2m_0-2i+1$ outwards and $2i-1$ inwards, a difference of at least $2(C(p)-t+1)$. Within the clique, a trip to the attachment vertex costs $h$, the reverse costs $h+4t/p$, and a trip between two other distinct vertices costs $h+2t/p$. These values follow from the potential calculation in Section 8. A single bridge thus compensates for any opposing difference in the clique. We may take every pair meeting the tail in the outward direction. Summing gives (3). Even if the orientation condition fails, the expression on the right is a lower bound.
+
+\pdfbookmark[1]{3 A comparison for merging branches}{one80}
+\section*{\color{ink}3\enspace A comparison for merging branches}
+
+For fixed $n,m$ put
+\begin{equation*}
+\fitmath{.985\linewidth}{
+T_j=\sum_{i=1}^j(2\min\{i,n-i\}-1)i(n-i),\qquad
+P_j=2m S_j-T_j .
+}
+\end{equation*}
+By symmetry $S_N-S_h=S_{N-h}$ and $T_N-T_h=T_{N-h}$. A bridge separating $i$ vertices from $n-i$ vertices has both directional costs at most $2m+1-2\min(i,n-i)$, since the two sides are connected. There are $i(n-i)$ pairs using the bridge. Its total contribution is bounded by $P_i-P_{i-1}$.
+
+For positive $a,b,c$ summing to $N$, let
+\begin{equation*}
+\fitmath{.985\linewidth}{
+c_n=\max_{a,b,c}\frac{T_{a+b}-T_a-T_b}{abc}.
+}
+\end{equation*}
+The numerator equals $T_N-T_a-T_b-T_c$ and is symmetric. Since $S_{a+b}-S_a-S_b=abc$, whenever $4m\ge3c_n$ we have
+\begin{equation*}
+\fitmath{.865\linewidth}{
+P_{a+b}-P_a-P_b\ge\frac{2m}{3}ab(N-a-b) .
+}\tag{4}
+\end{equation*}
+If one of $a,b,c$ vanishes, (4) holds by symmetry or definition. Iterating gives, for nonnegative integers $z_i$ with sum $z\le N$,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+P_z-\sum_i P_{z_i}\ge\frac{2m}{3}(N-z)\sum_{i<j}z_i z_j.
+}
+\end{equation*}
+\textbf{Applicability.} Suppose $n\ge11$ and $HT(G)$ is at least the largest value attained by a lollipop satisfying the orientation condition in (3).
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $11\le n\le25$, compute $c_n$ exactly. If $m=N$ or $4m<3c_n$, the quadratic bound of Section 2 at $K=W(P_n)$ is strictly below an attained value in (3). See the function merging in \texttt{proof/finite.py}.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $n\ge26$ use $c_n<2N$, which holds for all $n\ge11$. By symmetry take $c$ largest. Then $a,b\le N/2$, so $T_a=Q_a,\ T_b=Q_b$. Using $T_{a+b}\le Q_{a+b}$ and the closed form for $Q_j$ gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+T_{a+b}-T_a-T_b\le Q_{a+b}-Q_a-Q_b
+= ab\big(2c(a+b)+ab+n\big)<2Nabc .
+}
+\end{equation*}
+The strict inequality follows from $ab\le c^2$ and $c^2\ge N^2/9>n$. In particular $m>3n^2/(2N)$ implies $4m>3c_n$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $m\le3n^2/(2N)$ we have $HT(G)\le2m S_N\le n^3(n+1)/2$. An attained lollipop score exceeds this by direct comparison in \texttt{proof/finite.py} for $26\le n\le144$, and by (14) for $n\ge145$.
+
+In the remaining cases $L>0$ and (4) holds. Section 6.2 deals with the small orders separately.
+
+\pdfbookmark[1]{4 Losses on the block tree}{one116}
+\section*{\color{ink}4\enspace Losses on the block tree}
+
+Regard each bridge as a block of its own. All other blocks are maximal 2-vertex-connected subgraphs. The incidence tree has one node per original vertex and one per block, with incidence as adjacency. For a nonbridge block $B$ set
+\begin{equation*}
+\fitmath{.985\linewidth}{
+p=h+1=|V(B)|,\qquad \ell=|E(B)|-h,\qquad A=C(h)-\ell,\qquad t=N-h .
+}
+\end{equation*}
+Then $A=C(p)-|E(B)|$ is the number of missing edges and $1\le\ell\le C(h)$. A bridge has $h=1,\ell=0$. Adding blocks in order from a root vertex adds $h$ new vertices for each block. Thus $\sum h=N$ and $\sum\ell=L$. For each block,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\ell\le L\le\ell+C(t),
+}
+\end{equation*}
+since $\sum_i C(h_i)\le C(\sum_i h_i)$.
+
+\subsection*{\color{ink}4.1\enspace A local estimate}
+
+Let $K_B$ be the Kirchhoff index of $B$, $D_B=\max_i\sum_j R_B(i,j)$ its largest resistance row sum, and $M_B=\max_{i,j} R_B(i,j)$ its resistance diameter. We use $K,D,M$ to denote upper bounds for these quantities. Resistance between vertices of $B$ is unchanged in the full graph because the potential is constant on any subgraph attached at a single vertex. Hitting times do include the cost of excursions outside the block.
+
+On removing the block node $B$ from the incidence tree, write $1+z_i$ for the number of original vertices in the component of its vertex $i$. Thus $\sum z_i=t$. Between two given endpoints, the successive cut vertices on the unique block route must be visited in order. By the strong Markov property, each directed hitting time is the sum of its successive segment times, all computed in the full graph. The maximum in the two directions is at most the sum of the segmentwise maxima. A segment $i,j$ in $B$ is used by $(1+z_i)(1+z_j)$ pairs.
+
+The minimum degree in $B$ is at least $\delta=\max(2,h-A)$. Each directed segment time between distinct vertices of $B$ is at least $\delta$. Fix $j\in B$ and minimize $H(i,j)$ over the other vertices of $B$. Write $H=H(i,j)$ and let $r$ be the degree of $i$ in the full graph. A neighbor outside the block must return to $i$ before hitting $j$, so its hitting time is also at least $H$. Only the target itself may have smaller hitting time among the neighbors. The first-step equation gives $rH\ge r+(r-1)H$, hence $H\ge r\ge\delta$.
+
+Expand the multiplicity into constant, linear and quadratic terms, and use $M_H(i,j)=2mR_B(i,j)-\min\{H(i,j),H(j,i)\}$. The block contributes at most
+\begin{equation*}
+\fitmath{.865\linewidth}{
+E_B+2mM\sum_{i<j}z_i z_j,\qquad
+E_B=2m(K+tD)-d,\qquad d=\delta(C(p)+th).
+}\tag{5}
+\end{equation*}
+For an exact value $A>0$ we can use the stronger deduction
+\begin{equation*}
+\fitmath{.865\linewidth}{
+d=\max\left\{\delta C(p),\ \delta |E(B)|+\frac{4(K-h)^2}{A}\right\}
++t\max\left\{\delta h,\ \frac{4D^2}{h}\right\}.
+}\tag{6}
+\end{equation*}
+Indeed, Foster's identity $\sum_{ij\in E(B)}R_B(i,j)=h$ follows by summing $(e_i-e_j)^T\mathcal L^+(e_i-e_j)$ over edges to get $\operatorname{tr}(\mathcal L^+\mathcal L)=h$, where $\mathcal L^+$ is the block Laplacian pseudoinverse. In the constant term deduct at least $\delta$ per edge and use (2) with $b=2$ and Cauchy-Schwarz on nonedges. For each linear term apply the same argument to all $h$ entries in its row. Using upper bounds for the actual sums in the subtractions is justified by monotonicity of $2mK-4(K-h)^2/A$ on $[h,h+Ap/4]$ and of $2mD-4D^2/h$ on $[0,hp/4]$, since $m\ge p$. The verifier checks both ranges.
+
+\subsection*{\color{ink}4.2\enspace Absorbing cross terms}
+
+Any two vertices in a 2-connected block lie on a common simple cycle. Two arcs of lengths $a,c-a$ in parallel give resistance $a(c-a)/c$, so
+\begin{equation*}
+\fitmath{.985\linewidth}{
+M_B\le\frac{\lfloor p^2/4\rfloor}{p}\le h/3 .
+}
+\end{equation*}
+For the second inequality check $p=3$ separately and use $p/4\le(p-1)/3$ otherwise. We use the cycle bounds of \href{https://arxiv.org/pdf/2504.20448\#page=6}{Sun, Yang and Xu (Theorems 2.6 and 2.9)},
+\begin{equation*}
+\fitmath{.985\linewidth}{
+K_B\le(p^3-p)/12,\qquad D_B\le(p^2-1)/6.
+}
+\end{equation*}
+For completeness, choose a longest cycle through a fixed vertex $i$, of length $c$. The vertices of that cycle contribute at most $\sum_{j=1}^{c-1}j(c-j)/c=(c^2-1)/6$ to the row at $i$. Each other vertex lies with $i$ on a cycle of length at most $c$, so the full row is at most $(c^2-1)/6+(p-c)c/4\le(p^2-1)/6$. Sum over rows and halve. We always cap $K,D,M$ by these bounds. Since $S_h=(p^3-p)/6+tC(p)$,
+\begin{equation*}
+\fitmath{.865\linewidth}{
+B_0:=S_h-K-tD\ge S_h/2 .
+}\tag{7}
+\end{equation*}
+\textbf{Lemma 2.} Under (4) we have
+\begin{equation*}
+\fitmath{.865\linewidth}{
+HT(G)\le P_N-\sum_{B\text{ nonbridge}}(P_h-E_B) .
+}\tag{8}
+\end{equation*}
+\textbf{Proof.} Root the incidence tree at any original vertex. We show that a downward branch with $y$ original vertices besides its attachment has total segment contribution at most $P_y$ less the sum of the nonbridge losses $P_h-E_B$ within it. At a vertex use (4) to merge its child blocks. A bridge with $z$ descendants below its child vertex costs at most $P_{z+1}-P_z$.
+
+For a nonbridge block let $z_1,\dots,z_h$ be the descendant counts at its nonparent vertices and let $z=\sum_{i=1}^h z_i$. The outside count at its parent is $N-h-z$. By (4) and its iterated form,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+P_{h+z}-P_h-\sum_{i=1}^hP_{z_i}
+&\ge\frac{2m}{3}\left[hz(N-h-z)+(N-z)\sum_{1\le i<j\le h}z_i z_j\right]\\
+&\ge 2mM\left[(N-h-z)z+\sum_{1\le i<j\le h}z_i z_j\right].
+\end{aligned}
+}
+\end{equation*}
+Here $N-z\ge h\ge3M$. This pays for every quadratic term in (5). Induction up to the root gives (8). $\square$
+
+\subsection*{\color{ink}4.3\enspace Reduction to four integers}
+
+The loss $P_h-E_B=2mB_0-T_h+d$ is nonnegative because $2NB_0\ge NS_h\ge T_h$. Write the right side of (8) as an average with weights $\ell/L$. At least one nonbridge block satisfies
+\begin{equation*}
+\fitmath{.865\linewidth}{
+HT(G)\le V_{h,\ell}(L):=2(N+L)S_N-T_N-
+\frac L\ell\left[2(N+L)B_0-T_h+d\right].
+}\tag{9}
+\end{equation*}
+Only $N,h,\ell,L$ remain once the local resistance bounds are supplied. The number of blocks and their shapes no longer occur explicitly.
+
+Write $u=L-\ell\ge0$. One may set $d=0$ when a coarser estimate suffices. Expanding the quadratic in $u$ gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+V_{h,\ell}(\ell)&=2(N+\ell)(S_N-B_0)-T_t-d,\\
+V_{h,\ell}(\ell+u)&\le V_{h,\ell}(\ell)+2u(S_N-2B_0)-2B_0u^2/\ell,\\
+V_{h,\ell}(L)&\le V_{h,\ell}(\ell)+\frac{\ell}{2B_0}(S_N-2B_0)_+^2 .
+\end{aligned}
+}\tag{10}
+\end{equation*}
+The second line uses $2NB_0\ge T_h-d$. The last maximizes over real $u\ge0$, with $y_+=\max(y,0)$.
+
+\pdfbookmark[1]{5 Resistance estimates}{one200}
+\section*{\color{ink}5\enspace Resistance estimates}
+
+This section gives the estimates implemented in \texttt{proof/resistance.py}. In addition to the cycle bounds, Foster's identity gives $K_B\le h+A M_B$, and summing row entries gives $D_B\le hM_B$.
+
+\subsection*{\color{ink}5.1\enspace Short cycles through specified terminals}
+
+\textbf{Lemma 3.} A 2-connected block of minimum degree $d_0$ satisfies
+\begin{equation*}
+\fitmath{.865\linewidth}{
+M_B\le\frac32+\frac{A}{2h},\qquad
+M_B\le\max\left(1,\frac{p-2d_0+5}{4}\right).
+}\tag{11}
+\end{equation*}
+\textbf{Proof.} For any $u,v$, take a shortest cycle containing both and denote its length by $c$. Number the vertices along each of the two arcs from $u$ to $v$ by distance along the arc. A chord cannot shorten either arc. Thus each chord joins interior vertices of different arcs, with coordinates $(i,j)$. Given chords with $i<i'$ and $j>j'$, switch the two tails at the chords to obtain two internally disjoint paths of combined length $c+2-(i'-i)-(j-j')$. Minimality forces $(i'-i)+(j-j')\le2$. At most two chords have any prescribed $i+j$. There are at most $2(c-3)$ chords.
+
+A vertex off the cycle has at most three neighbors on each arc. Otherwise a subarc of at least three edges could be replaced by a two-edge path. It follows that
+\begin{equation*}
+\fitmath{.985\linewidth}{
+|E(B)|\le C(p-c)+6(p-c)+3c-6.
+}
+\end{equation*}
+For $c\ge6$ this implies $A\ge h(c-6)/2$, with slack at least $3+(p-c)(c/2-3)$. The inequality holds trivially for $c<6$. Use $R(u,v)\le c/4$ for the first bound.
+
+If the terminals are adjacent or have two common neighbors, $R(u,v)\le1$. Otherwise each has exactly two neighbors on the cycle, and together they have at least $2d_0-5$ distinct neighbors outside it. Thus $c\le p-2d_0+5$. $\square$
+
+\subsection*{\color{ink}5.2\enspace A complement estimate}
+
+For a connected graph of order $p=h+1$, suppose its complement has $A$ edges and maximum degree at most $k$. If $A<h$, the following are valid upper bounds.
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+K &\le h+\frac{2A}{h-A},\\
+D &\le \frac{2h}{p}+\frac{pk+2A}{p(h-A)},\\
+M &\le\frac2p+\frac{\min\{A+3,2k+2\}}{p(h-A)} .
+\end{aligned}
+}\tag{12}
+\end{equation*}
+For $A=0$ the second term of the last bound can be set to zero. We also use $M\le2/(h-A)$.
+
+To see this, let $\overline{\mathcal L}$ be the complement Laplacian. Each component in the complement has at most $A+1$ vertices, so comparison with a complete graph gives $\lambda_{\max}(\overline{\mathcal L})\le A+1$. On the zero-sum subspace $\mathcal L=pI-\overline{\mathcal L}$. Comparing the inverse one eigenvalue at a time gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\mathcal L^+\preceq\frac1p\left(I-\frac{\mathbf1\mathbf1^T}{p}\right)
++\frac{\overline{\mathcal L}}{p(h-A)} .
+}
+\end{equation*}
+Use $K=p\operatorname{tr}\mathcal L^+$ and the row sum $p(\mathcal L^+)_{ii}+\operatorname{tr}\mathcal L^+$ for the first two estimates. On $e_i-e_j$ the complement quadratic form equals the sum of the two complement degrees plus twice the indicator that $ij$ is a missing edge. This is at most $\min(A+3,2k+2)$.
+
+The function basic takes the minimum of the cycle estimates, the first part of (11), (12) with $k=A$, and the two bounds at the start of Section 5. These bounds apply simultaneously when the actual number of missing edges is at most $A$. If $A\ge h$, the contribution from (12) is replaced by the trivial path bounds $S_{p-1}^{(p)},C(p),p-1$, with the superscript indicating the total order.
+
+\subsection*{\color{ink}5.3\enspace Deleting a vertex}
+
+To sharpen some of the local comparisons we use two mutually recursive estimates. For a general connected graph of order $q$, let $u=q-1$, let $\lambda>0$ be its cycle rank and put $S_r^{(q)}=r(r+1)(3q-2r-1)/6$. Consider all
+\begin{equation*}
+\fitmath{.985\linewidth}{
+2\le r\le u,\qquad \max(1,\lambda-C(u-r))\le b\le\min(C(r),\lambda).
+}
+\end{equation*}
+Use $K_{r,b},D_{r,b},M_{r,b}$ for bounds on 2-connected blocks of order $r+1$ and rank $b$. Then the general connected graph satisfies
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+K &\le S_u^{(q)}-\lambda\min_{r,b}\frac{S_r^{(q)}-K_{r,b}-(u-r)D_{r,b}}{b},\\
+D &\le C(q)-\lambda\min_{r,b}\frac{C(r+1)-D_{r,b}}{b},\\
+M &\le u-\lambda\min_{r,b}\frac{r-M_{r,b}}{b}.
+\end{aligned}
+}\tag{13}
+\end{equation*}
+For the first inequality repeat the induction of Lemma 2 with resistance for the segment cost and $S^{(q)}$ for the path budget. Resistance adds at a cut vertex and $S_{a+b}^{(q)}-S_a^{(q)}-S_b^{(q)}=ab(u-a-b)$ pays for all cross terms. For the second inequality root the incidence tree at the row vertex. A block with $z$ descendants contributes at most $D_{r,b}+zM_{r,b}\le D_{r,b}+zr$, against a path increment $C(r+z+1)-C(z+1)=C(r+1)+zr$. At a common vertex use $C(a+b+1)\ge C(a+1)+C(b+1)$. The bridge increments are exact in both arguments. For the last inequality bound any route by the sum of all block diameters. In each case divide the losses by the corresponding cycle ranks and take the minimum.
+
+If $\lambda=0$, use the path bounds. One may also return these in any state where precision is unnecessary. If $\lambda>C(u-1)$ the graph has a single block, since a partition of $u$ into at least two positive integers gives a sum of their $C$ values of at most $C(u-1)$.
+
+Conversely, in a 2-connected block of order $p=h+1$ choose a vertex $v$ of minimum degree $d_0$. Its possible degrees are in
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\max(2,h-A)\le d_0\le\left\lfloor\frac{2(h+\ell)}p\right\rfloor .
+}
+\end{equation*}
+Removing $v$ leaves a connected graph $J$ of order $h$ and cycle rank $\ell-d_0+1$, with $A-(h-d_0)$ missing edges. The complements of the original block and of $J$ both have maximum degree at most $h-d_0$. Let $K',D',M'$ bound the corresponding quantities on $J$ using the minimum of (12) and (13) when applicable.
+
+To send a unit current from $v$ to $y\in J$, split it equally over the $d_0$ incident edges. In $J$ use the average of the minimum-energy flows from the neighbors $a$ to $y$. The squared norm identity for a mean of vectors and the minimum-energy principle give
+\begin{equation*}
+\fitmath{.985\linewidth}{
+R_B(v,y)\le\frac1{d_0}+\frac1{d_0}\sum_{a\sim v}R_J(a,y)
+-\frac1{d_0^2}\sum_{\{a,b\}\subseteq N_B(v)}R_J(a,b).
+}
+\end{equation*}
+The difference of two electrical flows with a common sink is the electrical flow between their sources. Its squared norm is the corresponding resistance. Comparison with $K_h$ gives $R_J(a,b)\ge2/h$. Restoring $v$ cannot increase resistances between old vertices. Therefore we can use
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+M &\le M'+1/d_0-(d_0-1)/(d_0h),\\
+D_v&:=\sum_{y\in J}R_B(v,y)\le\min\{hM,\ D'+(p-d_0)/d_0\},\\
+K &\le K'+D_v,\qquad D\le\max\{D_v,D'+M\}.
+\end{aligned}
+}
+\end{equation*}
+At each step intersect these estimates with all earlier ones, and finally take the coordinatewise maximum over possible degrees. A call from a block to a general connected graph decreases the order strictly. A call in the opposite direction does not increase it. The procedure terminates.
+
+\pdfbookmark[1]{6 Small blocks and small orders}{one282}
+\section*{\color{ink}6\enspace Small blocks and small orders}
+
+Let $Z_*(n)$ be the largest value in (3) over $3\le p\le n$ with $p(C(p)-n+p+1)\ge2(n-p)$. This is attained by an actual graph. We need to classify all graphs with $HT(G)\ge Z_*(n)$. The rule (1) is not used in these comparisons.
+
+\subsection*{\color{ink}6.1\enspace Blocks with $2\le h<144$ and $n\ge11$}
+
+Let $N_0=\max(144,3h)$.
+
+\textbf{Long exteriors.} In fact, for every $h\ge2$ and $t\ge2h$ we have $4B_0\ge3N\ell$. Put $\Delta(t)=24B_0-18(h+t)\ell$. Its slope is $3h^2+21h-24D+18A$. For $h\le5$, use $6D\le h(h+2)$ to bound the slope below by $h(13-h)$. For $h\ge5$, (11) gives $2D\le3h+A$, and the slope is at least $3h(h-5)$.
+
+It suffices to check $t=2h$. For $h\le4$ the cycle bounds give $\Delta(2h)\ge h(-9h^2+41h+4)+54hA\ge0$. For $h\ge4$ use $4K\le4h+A(h+1)$ to get
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\Delta(2h)\ge h(h^2-9h-16)+6A(4h-1)+24h(3h+A-2D).
+}
+\end{equation*}
+For $A\le2$ the diameter bound following (12) gives $D\le h$, so the right side is at least $h(h^2+15h-16)$. For $A\ge2$ the last term is nonnegative and the first two sum to at least $(h-4)(h^2-5h+12)+36>0$.
+
+In particular, for $N\ge N_0$ use $2NB_0\ge T_h-d$ in (9) to obtain
+\begin{equation*}
+\fitmath{.985\linewidth}{
+V_{h,\ell}(L)\le 2NS_N+2LS_N-\tfrac32 NL^2
+\le 2NS_N+\frac{2S_N^2}{3N}<Z_*(n).
+}
+\end{equation*}
+Section 7.1 verifies the final strict inequality.
+
+\textbf{The finite range.} For $\max(10,h)\le N<N_0$, we cover $1\le\ell\le C(h)$. For an interval $[A_1,A_2]$ of missing-edge counts put $\ell_0=C(h)-A_1$. Use the bounds at $A_2$ from basic and take $\delta=\max(2,h-A_2)$ in (5). These common estimates still satisfy $2NB_0\ge T_h-d$. For $L\ge\ell_0$, replacing the denominator in (9) by $\ell_0$ only increases the upper bound. For $L<\ell_0$, first replace $L/\ell$ by 1, then increase $L$ to $\ell_0$. Both operations can only increase the bound, since $S_N\ge B_0$. Thus it suffices to maximize a single concave quadratic over the integer interval
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\ell_0\le L\le \ell_0+C(t).
+}
+\end{equation*}
+For numerator $c_0+c_1 L-2bL^2$, with $b>0$, use the integer nearest $c_1/(4b)$ projected onto this interval. If the resulting bound is strictly below $Z_*(n)$ the interval is settled. Otherwise bisect. For a singleton with $A>0$ use the deletion recursion and the stronger deduction (6).
+
+Test $A=0$ separately. If a clique block survives, check strict inequality again with $L\ge\ell+1$. For the cases left at $L=\ell$, verify the following three conditions for Section 8.
+\begin{equation*}
+\fitmath{.865\linewidth}{
+2t\le n,\qquad p(C(p)-t+1)\ge2t,\qquad
+2mh>3(h+4+4t/p).
+}\tag{C}
+\end{equation*}
+The run of \texttt{proof/finite.py} covers 23,797 pairs $(N,h)$ and 105,657,930 triples $(N,h,\ell)$. It also checks the long exterior estimate on 629 intervals. In the finite range 186,163 nonclique intervals are ruled out by the basic estimates, 435,505 singletons use the recursion, and 265 pairs $(N,h)$ go to the clique argument. All strict comparisons required above pass.
+
+\subsection*{\color{ink}6.2\enspace Orders six through ten}
+
+The proof at these orders uses no external graph database. In \texttt{proof/small.py} run over $L=0,\dots,C(N)$. First discard cases where the path bound of Section 2 is strictly below $Z_*(n)$. When $L=0$ or $4m<3c_n$, take a representative of every tree and add $L$ distinct nonedges in all possible ways. Every connected graph has a spanning tree. To generate the tree representatives, attach a new leaf at every vertex of a representative of the preceding order. Deduplicate by the minimum rooted code over all roots, where a rooted code is the sorted tuple of codes of the child trees.
+
+All other cases satisfy (4). Test every feasible $h,\ell,L$ by (9), using (6) for noncliques. Each surviving block has $L=\ell$, so only trees remain outside. Every surviving clique passes (C). For the noncliques remove $A$ edges from $K_p$ in every way up to vertex permutations. Extend each core one leaf at a time, trying every attachment vertex until the order is $n$. Removing leaves in reverse order proves coverage.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}llllr@{}}\toprule
+$n$ & Low ranks $L$ & Nonclique cores $(p,A)$ & Remaining cliques $p$ & Instances\\\midrule
+6 & 0, 1, 2 & none & 4 & 336\\
+7 & 0, 1 & (4,1), (5,2) & 4 & 356\\
+8 & 0, 1 & (5,1), (5,2) & 4, 5 & 1,136\\
+9 & 1 & (5,1), (5,2), (6,3) & 5 & 8,036\\
+10 & 1, 2 & (6,1), (6,3) & 5, 6 & 88,740\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+The instance counts include duplicates. For these graphs first use $HT\le2m(N+W-m)-W$ from Foster's identity on edges, the distance bound on nonedge resistances, and the fact that each directed hitting time is at least the distance. For all remaining instances solve the first-step equations separately for each target and substitute back into every equation. Every enumerated instance is strictly below the target.
+
+\pdfbookmark[1]{7 Large blocks}{one336}
+\section*{\color{ink}7\enspace Large blocks}
+
+All terminating decimals below denote exact rationals.
+
+\subsection*{\color{ink}7.1\enspace Two preliminary estimates}
+
+For $n\ge145$ take $p$ nearest to $14n/25$. Then $p>n/2$ and the orientation condition in (3) holds. We use
+\begin{equation*}
+\fitmath{.865\linewidth}{
+Z_*(n)\ge 2(C(p)+t)S_t-Q_t>F(n):=\frac{67}{3125}n^5+\frac{n^4}{50} .
+}\tag{14}
+\end{equation*}
+Here is an elementary check. Put $y=p/n$, so $0.555\le y\le0.565$. With the two explicit polynomials $f,b$ from the corollary of Section 9, expansion gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+2(C(p)+t)S_t-Q_t
+&=f(y)n^5+b(y)n^4+\frac{1-7y^2+6y^3}{6}n^3\\
+&\quad+\frac{-1+4y-3y^2}{6}n^2+\frac{y-1}{6}n .
+\end{aligned}
+}
+\end{equation*}
+On this interval $f$ increases then decreases, and both endpoints give values above $67/3125$. Since $b'(y)=4y^2(1-y)-1/2>0$, we have $b(y)\ge b(0.555)>0.022$. The remaining three coefficients exceed $-0.04,0,-1/6$ respectively. Now $0.022-0.04/145-1/(6\cdot145^3)>0.02$, proving (14).
+
+For $N\ge144$ we also have $F(N+1)>2NS_N+2S_N^2/(3N)$. Put $r=1/N,\ s=(1+r)(1+2r)/6$. After division by $N^5$ the right side is the convex function $2rs+2s^2/3$. The left side is at least $67(1+5r)/3125+r/50$, a straight line strictly higher at both endpoints $r=0,1/144$. Section 7.4 supplies polynomial certificates as well. Clearly $F(n)>n^3(n+1)/2$ in the stated range, as used in Section 3.
+
+\subsection*{\color{ink}7.2\enspace Resistance diameter for large blocks}
+
+\textbf{Lemma 4.} If $h\ge144$, then
+\begin{equation*}
+\fitmath{.865\linewidth}{
+A\ge3\quad\Longrightarrow\quad M_B\le3A/(4h).
+}\tag{15}
+\end{equation*}
+For $A\le2$ we have $M_B\le2/(h-A)\le2.1/h$.
+
+\textbf{Proof.} For $A\ge6h$ use (11). For $3\le A\le h-3$ use $2/(h-A)$ from Section 5.2 and $3A(h-A)\ge9(h-3)\ge8h$.
+
+Suppose $h-3\le A\le6h$. Repeatedly delete a vertex of current degree less than $h/6$ until none remains. Write $s$ for the number deleted. The first $j$ deletions account for at least $5hj/6-C(j)$ different missing edges, counting each at its first deleted endpoint. For $j=9$ this exceeds $6h$. Hence $s\le8$. The remaining induced graph $J$ has order $q=p-s$ and complement maximum degree at most $k=5h/6-s$.
+
+The largest eigenvalue of the complement Laplacian is at most $k+2A/k$. Omit isolated complement vertices and use the positive degrees as weights in the absolute row-sum bound. A row of degree $d$ gives at most $d+\min(k,2A/d)$. For $d\le2A/k$ the claim follows directly. Otherwise use convexity of $d+2A/d$ on $[2A/k,k]$. An edgeless complement is immediate. The least Laplacian eigenvalue of $J$ on the zero-sum subspace is therefore at least
+\begin{equation*}
+\fitmath{.985\linewidth}{
+q-k-2A/k\ge 1+h/6-\frac{12h}{5h/6-8}>9.
+}
+\end{equation*}
+It follows that $J$ is connected and its internal resistance diameter is at most $2/9$.
+
+Take two internally disjoint paths between the terminals and send half the current on each. On a path meeting $J$, replace the segment from its first to its last vertex in $J$ by a minimum-energy flow in $J$. If those vertices agree use the zero flow. By convexity the two internal flows, averaged, cost at most $2/9$ in energy. If both terminals are in $J$, just use $J$. For two outside terminals, at most $(s-2)+4=s+2$ edges remain outside or cross the boundary. For one outside terminal at most $(s-1)+2=s+1$ such edges remain. The two original paths are edge-disjoint, so these edges cost $1/4$ each.
+
+If $s\le1$, the resulting bound is at most $2/9+1/2\le3(h-3)/(4h)$. For $2\le s\le8$,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+M_B\le 2/9+(s+2)/4\le\frac3{4h}(5hs/6-C(s))\le3A/(4h).
+}
+\end{equation*}
+The middle inequality already holds at $s=2,h=144$ and its slack increases in both variables over the range in use. $\square$
+
+\subsection*{\color{ink}7.3\enspace The scaled comparison}
+
+For $h\ge144$ write
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{gathered}
+x=h/N,\qquad w=1/h,\qquad r=xw,\qquad v=2A/h^2,\\
+c=1-w-v=2\ell/h^2,\qquad s=S_N/N^3=(1+r)(1+2r)/6 .
+\end{gathered}
+}
+\end{equation*}
+For an upper bound $\mu$ on $M_B/h$ use (15) or (11), respectively,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\mu=3v/8+2.1w^2\quad(v\le1/10),\qquad
+\mu=v/4+3w/2\quad(v\ge1/10).
+}
+\end{equation*}
+From $K_B\le h+A M_B$ and $D_B\le hM_B$, intersected with the cycle bounds as in (7),
+\begin{equation*}
+\fitmath{.985\linewidth}{
+B_0\ge N^3x^2\beta,\qquad
+\beta=\frac{(1+w)(3-2x+2r)}6-xw^2-(1-x+xv/2)\mu.
+}
+\end{equation*}
+Define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+U=s-2x^2\beta,\quad
+G=\frac{67}{3125}(1+r)^5+\frac{r(1+r)^4}{50}-(2r+x^2c)(s-x^2\beta).
+}
+\end{equation*}
+Drop $T_t$ and $d$ in (10) and use the lower bound on $B_0$. Then
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\frac{F(n)-V_{h,\ell}(L)}{N^5}\ge G-\frac{c}{4\beta}(U_+)^2 .
+}\tag{16}
+\end{equation*}
+Actual parameters have $c>0$. The region requiring direct comparison is the box
+\begin{equation*}
+\fitmath{.985\linewidth}{
+13/25\le x\le3/5,\qquad 0\le v\le3/50,\qquad 0\le w\le1/144 .
+}
+\end{equation*}
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}Outside this box certify $\beta>0$, $G>0$ and either $-U>0$ or $4\beta G-cU^2>0$. Thus (16) is strictly positive.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}Inside certify $\beta>0$ and $U<-7/2000$. The second line of (10) then shows that the bound at $L=\ell+u$ lies at least $7uN^3/1000$ below the bound at $\ell$. In this case retain $T_t$ and $d$ in the first line of (10).
+
+\subsection*{\color{ink}7.4\enspace Exact certificates}
+
+The polynomials are specified in \texttt{proof/large.py}. The checker \texttt{proof/bernstein.py} maps each interval affinely to $[0,1]$ and in each variable uses
+\begin{equation*}
+\fitmath{.985\linewidth}{
+y^j=\sum_{i=j}^D\frac{\binom ij}{\binom Dj}\binom Di\,y^i(1-y)^{D-i}.
+}
+\end{equation*}
+The Bernstein basis functions are nonnegative and sum to one, so strictly positive coefficients certify strict positivity throughout the closed box. When this test is inconclusive, bisect one coordinate and compute the two arrays of coefficients by the de Casteljau recurrence. All arrays have integer entries with a common positive scaling factor. For a disjunction it suffices to certify one alternative on each subbox. Failure to certify within the depth limit raises an error.
+
+All boundaries are included. The first two tests are those in Section 7.1. For the others use $w\in[0,1/144]$ and the indicated choice of $\mu$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}lllr@{}}\toprule
+Test & $x$ interval & $v$ interval & Leaves\\\midrule
+Equation (14) & n/a & n/a & 1\\
+Long exterior & n/a & n/a & 1\\
+Left, small deficit & $[0,13/25]$ & $[0,1/10]$ & 12\\
+Left, large deficit & $[0,13/25]$ & $[1/10,1]$ & 1\\
+Right, small deficit & $[3/5,1]$ & $[0,1/10]$ & 1\\
+Right, large deficit & $[3/5,1]$ & $[1/10,1]$ & 8\\
+Middle, small deficit & $[13/25,3/5]$ & $[3/50,1/10]$ & 4\\
+Middle, large deficit & $[13/25,3/5]$ & $[1/10,1]$ & 8\\
+Direct comparison & $[13/25,3/5]$ & $[0,3/50]$ & 1\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+\textbf{An endpoint-only check.} An alternative is implemented in \texttt{supplement/intervals.py}. Write $x_-,x_+$ for the two endpoints and use the same convention for other coordinates. Both bounds on $M_B/h$ from Section 7.3 are valid at all feasible parameters, so let $\mu_+$ be the smaller of their values at the upper endpoints. On the full box we have
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\frac{B_0}{Nh^2}\ge
+\frac{3-2x_+}6+\frac{w_-}2-\frac{2x_+w_+^2}3
+-(1-x_-+x_-v_+/2)\mu_+ .
+}
+\end{equation*}
+Use the right side as a lower bound, choose the unfavorable endpoints for the other positive factors, and test the strict comparison in (10) or the slope in the near region. Bisect one coordinate if inconclusive. This gives 12,444 closed boxes using only rational arithmetic.
+
+\subsection*{\color{ink}7.5\enspace Direct comparison}
+
+Now $2h/3\le t\le12h/13$, so $T_t=Q_t$ and the lollipop with this clique size satisfies (3). Write
+\begin{equation*}
+\fitmath{.985\linewidth}{
+m_0=C(p)+t,\qquad E_0=hC(p)+th^2.
+}
+\end{equation*}
+Since $h\ge144$, we have $m_0/h\le t$, $E_0>2m_0 h$ and $2S_t>3m_0t/2$. For the first two use $t(h-2)>C(p)$. For the last use $(t+1)(3h+2+t)>9m_0/2$. Both follow by substituting $t\ge2h/3$ on the left and $t\le h$ on the right.
+
+\textbf{At least three missing edges.} We have $N+\ell=m_0-A$. By (15) and (10),
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Z(n,p)-V_{h,\ell}(\ell)\ge
+2AS_t+E_0-2(m_0-A)\left[h+(A+th)\frac{3A}{4h}\right]>0 .
+}
+\end{equation*}
+The strict inequality uses $(m_0-A)(t+A/h)\le m_0t$ and the three preceding estimates.
+
+\textbf{One or two missing edges.} Take $K\le h+2A/(h-A)$, $D\le2h/(h-A)$ and $d=(h-A)(C(p)+th)$. Since $2(t+1)\le3(h-A)$, we have $K+tD\le h+2t+3A$. The excess over $E_0$ is bounded by
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+2(m_0-A)(K+tD)-d-E_0
+&\le 2m_0(h+2t+3A)-d-E_0\\
+&=4ht+4t^2+A(6m_0+C(p)+th)<13Ah^2 .
+\end{aligned}
+}
+\end{equation*}
+Use $t\le h$, $A\ge1$ and $6m_0+C(p)+th\le(9h^2+19h)/2<5h^2$. On the other hand $2AS_t=At(t+1)(3h+2+t)/3\ge At^2h\ge4Ah^3/9>13Ah^2$. Thus the lollipop of the same core size wins strictly.
+
+\textbf{No missing edges.} With $K=h,\ D=2h/p$ and $d$ from (5), the corresponding excess is at most
+\begin{equation*}
+\fitmath{.985\linewidth}{
+2th+4t^2h/p\le2t(N+t)\le3N^2/2 .
+}
+\end{equation*}
+Since $N\ge240$, an increase of at least one in rank beyond $\ell$ decreases the bound by at least $7N^3/1000>3N^2/2$ by Section 7.3. This leaves only $L=\ell$. The three inequalities (C) follow directly from $2h/3\le t\le12h/13$ and $h\ge144$.
+
+\pdfbookmark[1]{8 Equality forces a single path}{one482}
+\section*{\color{ink}8\enspace Equality forces a single path}
+
+By Sections 6 and 7, any graph reaching $Z_*(n)$ has a complete block $K_p$ accounting for all its cycle rank. Equations (4) and (C) hold. There are only bridges outside the clique. Let $z_i$ be the number of exterior vertices attached at clique vertex $i$ and put $X=\sum_{i<j}z_i z_j$, so $\sum_i z_i=t$.
+
+\textbf{Both endpoints in the clique.} The unit current from $i$ to $j$ gives potentials $2/p$ at $i$, zero at $j$ and $1/p$ at the remaining clique vertices. Every attached tree has the potential of its root. In the full graph this gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+H(i,j)=h+\frac{2}{p}(t+z_i-z_j),\qquad i\ne j.
+}
+\end{equation*}
+Thus the internal pairs contribute
+\begin{equation*}
+\fitmath{.985\linewidth}{
+hC(p)+\frac{2}{p}\left(tC(p)+\sum_{i<j}|z_i-z_j|\right)
+\le hC(p)+\frac{th(p+2)}p,
+}
+\end{equation*}
+since $\sum_{i<j}|z_i-z_j|\le ht$.
+
+\textbf{Exactly one endpoint outside.} The route from a clique vertex to an exterior vertex includes a bridge. For any such bridge with $i\le t$ vertices beyond it, the outward cost exceeds the inward cost by $2(m-2i+1)\ge2(C(p)-t+1)\ge4t/p$. The opposing difference inside the clique is at most $4t/p$. Hence the outward direction realizes the maximum for each such pair. The part of their total spent on clique segments is exactly
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sum_j z_j\sum_{i\ne j}H(i,j)=th^2+4X .
+}
+\end{equation*}
+\textbf{Both endpoints outside.} Only pairs with different attachment vertices use a clique segment. Their combined contribution on those segments is at most $(h+4t/p)X$.
+
+\textbf{All bridge contributions.} Root at the clique and merge branches in each attached tree as in Lemma 2. The bridge total is at most
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sum_i P_{z_i}\le P_t-\frac{2m}{3}h X .
+}
+\end{equation*}
+If some vertex, including an attachment vertex, has two nonempty child branches, (4) is strict in the comparison of their combined budget with the sum of their individual budgets, since their total size is at most $t<N$. In this case the bridge total is strictly below $\sum_i P_{z_i}$. By (C), $P_t=2mS_t-Q_t$.
+
+Adding the four contributions and using (3) now gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+HT(G)\le Z(n,p)-\left(2mh/3-h-4-4t/p\right)X.
+}
+\end{equation*}
+The coefficient of $X$ in parentheses is positive by (C). Reaching the target requires $X=0$ and no branching. All exterior vertices therefore lie on one path from a single attachment vertex, or there are no exterior vertices. Both cases give $L(n,p)$.
+
+\pdfbookmark[1]{9 Choosing the clique size}{one516}
+\section*{\color{ink}9\enspace Choosing the clique size}
+
+For $6\le n\le10$ the comparisons in Section 6.2 and (3) give the unique optimal sizes $4,4,5,5,6$, in agreement with (1). Let $n\ge11$. By (C) only $\lceil n/2\rceil\le p\le n$ need be considered. Every size in this interval satisfies the orientation condition of (3).
+
+Using $t=n-p$ and
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Q_t=(2n+1)t(t+1)(2t+1)/6-2C(t+1)^2-n C(t+1),
+}
+\end{equation*}
+take the difference in (3). For $p<n$ it simplifies to
+\begin{equation*}
+\fitmath{.865\linewidth}{
+Z(n,p+1)-Z(n,p)=g(n,p)/6+\frac{2n}{p(p+1)}.
+}\tag{17}
+\end{equation*}
+Since $Z(n,p)+2n/p$ is an integer, $g(n,p)/6$ is an integer as well. The last fraction in (17) lies strictly between 0 and 1. Thus neighbors never tie, and increasing $p$ by one improves the score precisely when $g(n,p)\ge0$.
+
+The positive root in $p$ of $r(n,p)=n^2+np-5p^2$ is $an$. Substitute $n=p+t$ to obtain
+\begin{equation*}
+\fitmath{.985\linewidth}{
+g(n,p)=2pt\,r(n,p)-2t^2(3p+t)+3p^2+10pt-9p+2t-12 .
+}
+\end{equation*}
+Here $p\ge6$ and $1\le t\le p$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}If $p+1\le an$, then $r(n,p)=r(n,p+1)+9p+5-t\ge8p+5$. The first term is at least $16p^2t$, the second at least $-8p^2t$, and the remaining terms have positive sum.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}If $p\ge an$ then $r(n,p)\le0$. For $p\le2t$ we have $t\ge3$ and $3p^2+10pt\le16pt<6pt^2$. For $p>2t$ use $r(n,p)=t^2+3pt-3p^2\le-p^2$, so $3p^2+10pt\le8p^2<2p^3t$. Both cases give $g(n,p)<0$.
+
+Since $a$ is irrational and $k=\lfloor an\rfloor\ge\lceil n/2\rceil$, all steps with $p<k$ have positive difference and all steps with $p>k$ have negative difference. The sign rule for the single remaining step at $p=k$ gives (1) and proves uniqueness. $\square$
+
+\subsection*{\color{ink}Corollary. The first two terms of the global maximum}
+
+Write $Z_{\max}(n)$ for the largest index among connected simple graphs of order $n$. The theorem implies
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Z_{\max}(n)=\frac{102+7\sqrt{21}}{6250}\,n^5+
+\frac{363-67\sqrt{21}}{2500}\,n^4+O(n^3).
+}
+\end{equation*}
+Indeed put $y=p/n$. Expansion of (3) for $1/2\le y\le1$ gives coefficients of $n^5$ and $n^4$ equal to
+\begin{equation*}
+\fitmath{.985\linewidth}{
+f(y)=\frac{y^2-3y^4+2y^5}{6},\qquad
+b(y)=\frac{1-3y+8y^3-6y^4}{6},
+}
+\end{equation*}
+respectively, with a uniform $O(n^3)$ remainder. By (1), $p_*/n=a+O(1/n)$. Since $f'(a)=0$, replacing this ratio by $a$ in the two coefficients costs only $O(n^3)$ in total. Substitution gives the stated constants. Rounding the clique size can affect the expansion only at order three or lower.
+
+\pdfbookmark[1]{10 Reproducibility and scope}{one555}
+\section*{\color{ink}10\enspace Reproducibility and scope}
+
+The three primary programs use only the Python standard library. They handle exceptional small orders in \texttt{proof/small.py}, the finite comparisons in \texttt{proof/finite.py} and the closed-box tests in \texttt{proof/large.py}. See \texttt{README.md} for commands and the verification records. Three further calculations check different parts of the proof.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}\texttt{scripts/check\_finite.c} visits all finite triples individually. It rounds upper estimates up and deductions down, locating the maximum by binary search on first differences. It separately checks 487,344 long-exterior cases. It leaves the same number of clique cases as the rational program.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}\texttt{scripts/check\_boxes.py} reconstructs the inequalities from the unscaled variables on a different, fixed subdivision. Substitute $y=(a+bz)/(1+z)$ on each interval $[a,b]$, multiply by $(1+z)^D$, and interpolate the monomial coefficients from $z=1,\ldots,D+1$. Strict positivity of all coefficients covers both endpoints. This check uses 27 boxes in total.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}\texttt{scripts/check\_optimizer.py} computes both directions of each pair for all lollipops with $6\le n\le120$ and compares the optimizer and first differences through order 3,000.
+
+\subsection*{\color{ink}Exhaustive graph counts}
+
+An independent enumeration with \href{https://pallini.di.uniroma1.it/}{geng from nauty} covered all connected simple graphs up to isomorphism for orders six through eleven. The counts agree with \href{https://oeis.org/A001349}{OEIS A001349}. The program \texttt{scripts/check\_census.py} derives the entire edge-count histogram from Burnside's lemma and compares it with the raw output.
+
+The first pass uses the distance bound in Section 6.2, then lowers the resistance bound from two to one for nonadjacent vertices with at least two common neighbors. Only strict losses are discarded. For the remaining graphs the first-step equations are solved and checked by substitution. At order eleven the two bounds discard 1,005,506,398 and 1,142,811 graphs respectively, leaving 51,356 for exact evaluation.
+
+A second pass at orders six through ten uses no pruning. It inverts $\mathcal L+\mathbf1\mathbf1^T$, checks the matrix product, recovers the directed hitting times and checks the defining equations. This covers 11,989,733 graphs, 1,073,950,888 directed equations and two resistance profiles on each of 12,100,897 nonbridge blocks. It also checks segment counts, local deductions and (8) whenever the edge condition for (4) holds. The second pass gives the runner-up scores below. Each maximum is attained by exactly one isomorphism class.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}llllr@{}}\toprule
+$n$ & Connected graphs & Optimal $p$ & Maximum $HT$ & Runner-up\\\midrule
+6 & 112 & 4 & $224$ & $223$\\
+7 & 853 & 4 & $933/2$ & $432$\\
+8 & 11,117 & 5 & $4354/5$ & $842$\\
+9 & 261,080 & 5 & $7632/5$ & $1470$\\
+10 & 11,716,571 & 6 & $7595/3$ & $2443$\\
+11 & 1,006,700,565 & 6 & $11950/3$ & Not in this run\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+\subsection*{\color{ink}Relation to the formal proof}
+
+All file paths in this part refer to the \href{https://github.com/caix42088-spec/lollipop-conjecture/tree/79a747c252ad811bd3f7f13a30ddeab768df5f73}{archived first manuscript and its programs}. That snapshot contains eleven Lean modules for individual steps. Part III describes a subsequent proof from the first-arrival distribution to the graph theorem, including the equality cases. The two approaches use different finite reductions. The separate argument in Appendix A below is a paper proof.
+
+\pdfbookmark[1]{Appendix A. A computation-free proof at large orders}{one585}
+\section*{\color{ink}Appendix A. A computation-free proof at large orders}
+
+For $n\ge10\,001$ the main theorem can also be proved entirely by hand. We use the basic estimates of Sections 2 through 5.1, the simple diameter bound of Section 5.2, the analytic lemma for $t\ge2h$ in Section 6.1, the comparisons of Sections 7.2 and 7.5, and Sections 8 and 9. All decimal numbers below are exact rationals.
+
+\subsection*{\color{ink}A.1\enspace Lower bound and normalization}
+
+Put $r=1/N\le0.0001$ and $s=S_N/N^3=(1+r)(1+2r)/6$. Recall the function in the corollary of Section 9,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+f(y)=y^2(1-y)^2(1+2y)/6,\qquad
+f'(y)=y(1-y)(1+y-5y^2)/3 .
+}
+\end{equation*}
+It increases and then decreases on $[0,1]$, peaking at $a=(1+\sqrt{21})/10$. Since $\sqrt{21}<4.583$,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+f(a)=(102+7\sqrt{21})/6250<0.021453 .
+}
+\end{equation*}
+Take $p=\lfloor 0.56 n\rfloor$ and $t=n-p$. We have $a<p/n\le0.56$ and the orientation condition in (3) holds. Since $Q_t\le2tS_t$ and $S_t\ge t^2(3n-2t)/6$,
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\frac{Z_*(n)}{N^5}\ge (1-2/n)(1+1/N)^5 f(p/n)
+\ge f(0.56)=\frac{628474}{29296875}>0.02145 .
+}
+\end{equation*}
+Here $(1-2/n)(1+1/N)^5=(1-r)(1+r)^4\ge1$.
+
+Suppose $HT(G)\ge Z_*(n)$ and put $\eta=HT(G)/N^5$. This lower bound rules out the case $m\le3n^2/(2N)$ in Section 3, since $n^3(n+1)/(2N^5)<0.001$. Thus (4) holds and $L>0$. Use the actual $K_B,D_B,M_B$ and the basic deduction $d$ in (5). Choose a block by (9). All subsequent local parameters refer to it. Using $T_N\ge0$ and $T_h-d\le2NB_0$ gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+HT(G)\le 2(N+L)S_N-2L^2 B_0/\ell .
+}
+\end{equation*}
+If $t\ge2h$, the estimate $4B_0\ge3N\ell$ of Section 6.1 implies $\eta\le2rs+2s^2/3<0.02145$, a contradiction. Hence $x=h/N>1/3$.
+
+\subsection*{\color{ink}A.2\enspace Factoring the loss in terms of the cycle ranks}
+
+Define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\theta=\frac{\sqrt{2L}}N,\quad b=\frac{\sqrt{2\ell}}h,\quad
+c=b^2,\quad w=1/h,\quad v=2A/h^2=1-c-w,\quad
+\mathcal B=\frac{B_0}{Nh^2}.
+}
+\end{equation*}
+Then $0<xb\le\theta\le1$, $w=r/x<3r$, and our upper estimate reads
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\eta\le(2r+\theta^2)s-\theta^4 \mathcal B/c.
+}\tag{A1}
+\end{equation*}
+Use just the first inequality of (11), namely $M_B/h\le v/4+3w/2$, together with $K_B\le h+AM_B$ and $D_B\le hM_B$. The key is the following factorization.
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+\mathcal B &\ge \frac{(1+w)(3-2x+2r)}6-xw^2
+-(1-x+xv/2)(v/4+3w/2)\\
+&= c\,\frac{3-2xb}{6}+\Delta,\\
+\Delta &=\frac{(1-x)(1-c-3w)}4
++\frac{x(1-b)^3(1+3b)}{24}
++\frac{rc}{2}-\frac{rw}{24}.
+\end{aligned}
+}\tag{A2}
+\end{equation*}
+In (A2), when $w$ tends to zero the two leading terms of $\Delta$ are nonnegative. The second is strictly positive at any limiting $b<1$, which explains the preference for a complete block.
+
+For finite $N$ we first establish
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\mathcal B/c\ge(3-2xb)/6-0.6r .
+}
+\end{equation*}
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $c\le1/6$, (7) gives $\mathcal B\ge(3-2x)/12\ge1/12$, so $\mathcal B/c\ge1/2$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $1/6<c\le0.95$, we have $1-c-3w>0$ and $c/2>w/24$, hence $\Delta\ge0$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $c>0.95$, since $1-c\ge w$, the first term in $\Delta$ is at least $-(1-x)w/2\ge-r$. Thus $\Delta/c\ge r(1/2-(1+w/24)/0.95)>-0.6r$.
+
+\subsection*{\color{ink}A.3\enspace Locating the witness block}
+
+Using $2s<0.334$ and $s-1/6<0.501r$, substitution into (A1) gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+\eta&\le f(\theta)+r e(\theta)-\theta^4(\theta-xb)/3,\\
+e(y)&=0.334+0.501y^2+0.6y^4 .
+\end{aligned}
+}\tag{A3}
+\end{equation*}
+The last term in the upper bound is nonpositive. First use $e(1)<1.44$, then $e(0.59)<0.59$. By monotonicity of $f$ on either side of $a$, the following endpoint comparisons first restrict $\theta$ to $(0.53,0.59)$, then to $(0.54,0.58)$.
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+\max\{f(0.53),f(0.59)\}+0.000144&<0.02145,\\
+\max\{f(0.54),f(0.58)\}+0.000059&<0.02145 .
+\end{aligned}
+}
+\end{equation*}
+Moreover (A3) gives $0\le\theta-xb<3(0.021453+0.000059-0.02145)/0.54^4<0.003$. In particular $x\ge xb>0.537$.
+
+We claim that $c>0.94$. Otherwise $1-c-3w>0.0591$. For $x\le0.85$ the first term in $\Delta$ is at least $0.15\cdot0.0591/4$. For $x>0.85$ we have $b\le\theta/x<0.7$, so the second term is at least $0.85\cdot0.3^3/24$. In both cases $\Delta>0.0009$ even after subtracting $rw/24$. Substitute (A2) directly into (A1). Using $xb\le\theta$ and $c\le1$ yields
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\eta\le f(a)+0.0001\,e(0.59)-0.0009\cdot0.54^4<0.02145,
+}
+\end{equation*}
+a contradiction. It follows that $x\le\theta/\sqrt c<0.58/\sqrt{0.94}<0.60$ and $v<0.06$.
+
+\subsection*{\color{ink}A.4\enspace From localization to exact optimality}
+
+We have $0.52<x<0.60$ and $h\ge144$. The first line of (A2) gives $\mathcal B\ge(3-2x)/6-0.008$, since $1-x+xv/2<0.498$, $v/4+3w/2<0.01545$ and $xw^2<10^{-7}$. As $x^2(3-2x)$ increases on $[0,1]$, we obtain
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\frac{S_N-2B_0}{N^3}=s-2x^2 \mathcal B
+\le s-\frac{0.52^2(3-2\cdot0.52)}3+2\cdot0.6^2\cdot0.008<-7/2000 .
+}
+\end{equation*}
+This is exactly the slope required in (10) and Section 7.5. For $A>0$ the lollipop of the same core size wins strictly. For $A=0$ and $L>\ell$ the extra cycle rank also causes a strict loss. Therefore the block is complete and accounts for all cycle rank. Section 8 forces a single attached path and Section 9 gives the unique clique size. The theorem for $n\ge10\,001$ follows without computer-assisted case analysis. $\square$
+
+The optional program \texttt{supplement/check\_identities.py} checks the displayed polynomial identities and numerical comparisons by exact arithmetic.
+
+\piece{partII}{Part II. Second place}{The runner-up and the best non-lollipop}
+
+
+\pdfbookmark[1]{1 The problem and the main results}{two1}
+\section*{\color{ink}1\enspace The problem and the main results}
+
+Let $G$ be a finite connected undirected simple graph. Write $H(i,j)$ for the expected number of steps taken by a simple random walk starting at $i$ to reach $j$ for the first time. Define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+HT(G)=\sum_{\{i,j\}\subseteq V(G),\ i\ne j}\max(H(i,j),H(j,i)).
+}
+\end{equation*}
+Each unordered pair is counted once. For a fixed number $n\ge6$ of vertices, we rank the isomorphism classes in decreasing order of their scores $HT(G)$. We seek both the graph that ranks second overall and the graph that ranks first after all lollipops have been excluded.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}Let $L_p=L(n,p)$ be the graph obtained by attaching a path of length $t=n-p$ to a vertex $r$ of the complete graph $K_p$. We allow $2\le p\le n$, so that $L_2$ is a path and $L_n$ is a complete graph.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For $4\le p<n$, let $D_p=D(n,p)$ be the graph obtained from $L_p$ by deleting a \textbf{clique edge} incident with $r$. Its only nonbridge block is $K_p-e$, so it does not belong to the lollipop family.
+
+\textbf{Main theorem.} Let
+\begin{equation*}
+\fitmath{.985\linewidth}{
+a=\frac{1+\sqrt{21}}{10},\qquad
+k=\lfloor an\rfloor,\qquad R=n^2+nk-5k^2.
+}
+\end{equation*}
+The overall maximizer is $L_{k+\mathbf 1_{\{R\ge3k-3\}}}$, and the best non-lollipop is $D_{k+\mathbf 1_{\{R\ge3k-9\}}}$. The graphs ranking second overall for $n=6,7$ are $L_2,D_4$, respectively. For every $n\ge8$, the following table determines the runner-up.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}lr@{}}\toprule
+Condition & Runner-up\\\midrule
+$R<3k-3$ & $L_{k+1}$\\
+$3k-3\le R<6k$ & $L_k$\\
+$6k\le R\le10k-n-2$ & $D_{k+1}$\\
+$R>10k-n-2$ & $L_{k+2}$\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+Each of the three graphs specified by these rankings is unique up to isomorphism. One can compute $k$ by taking the integer quotient of $n+\lfloor\sqrt{21n^2}\rfloor$ by 10. Section 2 and \texttt{ranking.py} give the exact scores.
+
+\textbf{Corollary.} The sets of orders corresponding to the four rows have natural densities $d,d,1-2d,0$, respectively, where $d=(21+\sqrt{21})/70$. The fourth row occurs infinitely often despite having density zero. If $M_n$ denotes the maximum score and $B_n$ the best score among non-lollipops, then
+\begin{equation*}
+\fitmath{.985\linewidth}{
+M_n-B_n=\beta n^3+O(n^2),\qquad
+\beta=\frac{(1-a)^2(1+2a)}3=0.1376696972\ldots
+}
+\end{equation*}
+\textbf{Proof strategy.} We first compare scores exactly within and between the two families. We then show that every graph with score at least $B_n$ belongs to one of them. To avoid circularity, this second step uses only the fact that $B_n$ is at least the score of each individual $D_p$. Whether any $D_p$ attains $B_n$ remains to be proved at that stage. Since there are only finitely many connected graphs of a given order, some non-lollipop attains $B_n$. Once we place it in the two families, the comparisons determine its structure and score. The overall runner-up also scores at least $B_n$, so the same argument suffices to determine the overall ranking through second place.
+
+\textbf{Dependencies and verification.} Part I is based on a fixed version of the earlier working paper [5]. We use its local lemmas, recurrences, and polynomial comparisons, retaining its equation numbers. The proof here does not invoke the final extremal theorem of Part I. Sections 4--7 give the refinements needed to determine the runner-up, and the accompanying programs recompute the finite inequalities used in the proof. The main theorem has been proved in Lean for all $n\ge6$. Both parts still await independent mathematical review.
+
+\pdfbookmark[1]{2 Exact scores for the two families}{two43}
+\section*{\color{ink}2\enspace Exact scores for the two families}
+
+Write $C(j)=j(j-1)/2$, $h=p-1$, $t=n-p$, and $m_0=C(p)+t$. Set
+\begin{equation*}
+\fitmath{.985\linewidth}{
+S_j=\sum_{i=1}^j i(n-i)=j(j+1)(3n-2j-1)/6,\quad
+Q_j=\sum_{i=1}^j(2i-1)i(n-i).
+}
+\end{equation*}
+For each pair involving a vertex of the tail, first choose the outward direction, away from the core. By (3) of Part I, the resulting score for $L_p$ is
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Z_p=2m_0S_t-Q_t+hC(p)+th^2+\frac{th(p+2)}p .
+}
+\end{equation*}
+This outward score $Z_p$ equals $HT(L_p)$ whenever $2(C(p)-t+1)\ge4t/p$. Set $J_p=Z_p+2n/p$. Direct simplification shows that $J_p$ is an integer.
+
+\subsection*{\color{ink}2.1\enspace The endpoints of the missing edge}
+
+Root $K_p-xy$ at $r=x$ and put $v=e_x-e_y$. Inverting $pI-vv^T$ on the zero-sum subspace gives the Laplacian pseudoinverse of the core. On the full space it is
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Q=\frac{I-\mathbf1\mathbf1^T/p}{p}+\frac{vv^T}{p(p-2)}.
+}
+\end{equation*}
+For a pair of core vertices, the entire tail is at the potential of the root. Put $m=m_0-1$ and $b=h\mathbf1-e_x-e_y+2te_r$. Section 2 of Part I gives $H(i,j)=(b-2me_j)^TQ(e_i-e_j)$. Call a vertex of the core ordinary if it lies outside $\{x,y\}$, and let $u,w$ be distinct ordinary vertices. Substitution gives the following table. The direction shown in the third row applies when $g=(4t-3)/p+2t/[p(p-2)]-1\ge0$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}llr@{}}\toprule
+Slower direction & Hitting time & Pairs\\\midrule
+$u\to w$ or the reverse & $h+(2t-2)/p$ & $C(p-2)$\\
+$u\to y$ & $p+2t/(p-2)$ & $p-2$\\
+$x\to u$ & $h+(4t-3)/p+2t/[p(p-2)]$ & $p-2$\\
+$x\to y$ & $p+1+4t/(p-2)$ & $1$\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+We also have $H(u,x)=p$ and $H(y,x)=p+1$, whence $\sum_{i\ne x}H(i,x)=h^2+p$. Deleting the edge decreases the outward hitting time across each bridge by 2, for a total decrease of $2S_t$. For pairs joining the core to the tail, the total contribution of the segments within the core increases by $pt$. If $g\ge0$ and $p(p-1)-2t\ge4t/(p-2)$, the excess of the outward time over the inward time on any bridge offsets any advantage of the reverse direction within the core. Summing the table then gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+W_p:=HT(D_p)
+=Z_p-2S_t+pt+2+\frac{(6p-4)t}{p(p-2)}
+=J_p-2S_t+pt+\frac{4t}{p-2}.
+}\tag{I}
+\end{equation*}
+If the tail is attached at an ordinary vertex $r$, we use the same matrix $Q$ and change only $r$ in $b$. We impose the additional condition
+\begin{equation*}
+\fitmath{.985\linewidth}{
+p(p-1)-2t\ge1+3/p+(4p-6)t/[p(p-2)].
+}
+\end{equation*}
+Compare the larger of the two directed hitting times for each core pair with its counterpart in $K_p$ with the same tail attachment. For two ordinary vertices, including pairs involving the root, it decreases by $2/p$. For an ordinary vertex and an endpoint of the missing edge, it increases by $1+2t/[p(p-2)]$. For the two endpoints of the missing edge, it increases by $2+4t/[p(p-2)]$. The hitting times from the other core vertices to the root sum to $h^2-2$. Thus the score for an ordinary root is
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Z_p-2S_t-2t+p+3-6/p+4(p-1)t/[p(p-2)].
+}
+\end{equation*}
+It falls short of $W_p$ by $(p+2)t-p-1+6/p+2t/(p-2)>0$. All these direction conditions hold automatically for $n\ge145,\ n/2\le p\le2n/3$, since $p\ge73$ and $p/2\le t\le p$.
+
+\subsection*{\color{ink}2.2\enspace Direction corrections for small cores}
+
+For an arbitrary clique size, first add $(p-2)(-g)$ to the right-hand side of (I) if $g<0$. Put $x_0=m-2t$, where $m$ is the actual number of edges in the graph under consideration. Number the vertices of the tail by their distance from the root, with the root numbered 0. For $0\le i<j\le t$, the inward time minus the outward time is $-2(j-i)(x_0+j+i)$. Add its positive part. For a nonroot core vertex $u$ and the $j$th vertex of the tail, add
+\begin{equation*}
+\fitmath{.985\linewidth}{
+[H(r,u)-H(u,r)-2j(x_0+j)]_+ .
+}
+\end{equation*}
+In $L_p$ the difference within the core is $4t/p$ for all $p-1$ choices of $u$. In $D_p$ it is $4t/(p-2)$ for one choice and $g$ for the other $p-2$ choices. These corrections follow directly by summing over successive bridges. For the first positive part, the program sums a quadratic polynomial over $0\le i<\min(j,\max(0,-x_0-j))$. With these corrections the computations for small orders also cover paths.
+
+\pdfbookmark[1]{3 Integer criteria for the rankings}{two109}
+\section*{\color{ink}3\enspace Integer criteria for the rankings}
+
+For $6\le n\le144$, we use the two exact formulas of Section 2 to enumerate all admissible values of $p$ and record any ties. See \texttt{arithmetic} in \texttt{classification.py}. In the combined ranking of the two families, the first and second scores each strictly exceed the next score. The same holds for the first score in the $D$ family. All three rankings agree with the rules in Section 1.
+
+Assume henceforth that $n\ge145$. Sections 5--7 show that every graph with score at least $B_n$ belongs to one of these two families and has parameter $p$ in the interval $n/2\le p\le2n/3$. It therefore suffices to compare the two families on this interval, which contains $k-1,\ldots,k+2$ and includes a parameter at which one of the two families attains $B_n$.
+
+Write $r_p=n^2+np-5p^2$ and $U=r_p-3p$. Whenever both $p$ and $p+1$ lie in the interval, direct expansion gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+\begin{aligned}
+G_p&=2t(p-1)U+3p^2+4pt-9p+2t-12,\\
+6(Z_{p+1}-Z_p)&=G_p+12n/[p(p+1)],\\
+6(W_{p+1}-W_p)&=G_p+6(2pt+t-p-1)-24(n-2)/[(p-1)(p-2)].
+\end{aligned}
+}\tag{II}
+\end{equation*}
+Since $U\equiv(n-p)^2\pmod3$, the values $-4,-10$ are impossible. For the first difference, if $U\ge-3$, then $G_p\ge3p^2-2pt-9p+8t-12>0$. If $U\le-5$, then $G_p\le3p^2-6pt-9p+12t-12$. The latter upper bound is already less than $-3p$ at $t=p/2$ and decreases with $t$, so the fractional term does not affect the sign. The scaled difference $6(W_{p+1}-W_p)$ in (II) is at least $p^2-15p+26t-18-48/(p-2)>0$ when $U\ge-9$ and is less than $(p-5)(3p-6t)-18<0$ when $U\le-11$. If $p<k$, then $r_p=r_{p+1}+9p+5-t\ge8p+5$. If $p>k$, then $r_p<0$. Thus in either family the only undecided step is from $p=k$ to $p=k+1$. The maximizing parameter increases from $k$ to $k+1$ precisely when $R\ge3k-3$ for the lollipops and $R\ge3k-9$ for the $D$ family. Moreover, $2S_t\ge2pt$, so (I) implies $W_p<Z_p$ throughout the interval.
+
+\subsection*{\color{ink}3.1\enspace Contenders for second place}
+
+At $p=k-1$ we have $U\ge5p+5$, so $Z_k-Z_{k-1}>(5/3)(n-k+1)(k-2)(k-1)$. Since $2S_{n-k}\le4k^2(n-k+1)/3$, this lower bound exceeds $2S_{n-k}$. Hence $Z_{k-1}<W_k$. We also have the exact identity
+\begin{equation*}
+\fitmath{.865\linewidth}{
+6(W_p-Z_{p+1})=-2pt(r_p+5)-3p^2+9p+24+
+\frac{24t}{p-2}+\frac{12(t-1)}{p+1}.
+}\tag{III}
+\end{equation*}
+At $p=k$ the right-hand side is strictly negative, so $Z_{k-1}<W_k<Z_{k+1}$. If $L_k$ ranks first, the monotonicity established above and these inequalities show that $L_{k+1}$ must rank second.
+
+If $L_{k+1}$ ranks first, the only scores still in contention are $Z_k,W_{k+1},Z_{k+2}$. Set $p=k+1$. Then $p\ge81$ and $3p/4<t<4p/5$, since $t/p$ lies between $1/a-1-1/(ap)$ and $1/a-1$. For $r_p\ge-5$ the right-hand side of (III) is strictly negative. For $r_p\le-7$ it is strictly positive because $4pt>3p^2$. The case $r_p=-6$ is impossible. Indeed, reducing $(2n+p)^2=21p^2-24$ modulo 3 forces the square on the left to be divisible by 9, whereas the right-hand side is congruent to 3 or 6 modulo 9. Also, $r_p<0$. The identity $4r_p=(2n+p)^2-21p^2$ and the quadratic residues $0,1,2,4$ modulo 7 show that the only possible values in $-5\le r_p<0$ are $-5,-3$.
+
+To compare with the preceding lollipop, set $V=r_p+3p-t=R-6k-1$. Expansion gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+6(W_p-Z_{p-1})=
+2(t+1)(p-3)V+3p^2-21p+6t+18+
+\frac{12n}{p(p-1)}+\frac{6(6p-4)t}{p(p-2)}.
+}\tag{IV}
+\end{equation*}
+For $V\ge-1$, the inequality $t<4p/5$ gives the lower bound $1.4p^2-23p+24>0$. For $V\le-2$, the two fractions sum to less than 31, giving the upper bound $3p^2-25p+(18-4p)t+61<-11.5p+61<0$. Thus $W_p>Z_{p-1}$ precisely when $R\ge6k$. By (III), $Z_{p+1}>W_p$ precisely when $R>10k-n-2$, which implies $R\ge6k$. The four rows in Section 1 therefore cover all cases, with no tie for second place. We now prove the structural reduction used above.
+
+\pdfbookmark[1]{4 Bounds for general graphs and the contribution of attached trees}{two150}
+\section*{\color{ink}4\enspace Bounds for general graphs and the contribution of attached trees}
+
+\subsection*{\color{ink}4.1\enspace Lemmas from Part I}
+
+Put $N=n-1$, let $m$ denote the number of edges, and write $L=m-N$ for the total cycle rank. The context distinguishes $L$ from the notation for a lollipop. Define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+T_j=\sum_{i=1}^j(2\min(i,n-i)-1)i(n-i),\qquad
+P_j=2mS_j-T_j .
+}
+\end{equation*}
+Let $c_n$ be the maximum of $(T_{a_1+b_1}-T_{a_1}-T_{b_1})/(a_1b_1c)$ over all triples of positive integers satisfying $a_1+b_1+c=N$. Section 3 of Part I proves that $c_n<2N$ for $n\ge11$. If $4m\ge3c_n$, then (4) of Part I applies.
+
+Treat each bridge as a block in its own right. The remaining blocks are the maximal 2-vertex-connected subgraphs. For a nonbridge block $B$, let $p=h+1$ now denote its order, put $A=C(p)-|E(B)|$, and write $\ell=C(h)-A$ for its cycle rank. Set $t=N-h$ and $u=L-\ell$. Then $0\le u\le C(t)$. Let $K,D,M$ be upper bounds, respectively, on the sum of effective resistances over unordered pairs in the block, the maximum row sum of its resistance matrix, and its resistance diameter. Each edge has resistance one ohm. Set
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{aligned}
+B_0&=S_h-K-tD,\qquad E_B=2m(K+tD)-d_B,\\
+d_B&=\max(2,h-A)(C(p)+th),\qquad
+\mathcal L_B=P_h-E_B=2mB_0-T_h+d_B.
+\end{aligned}
+}
+\end{equation*}
+We may also use the larger deduction in (6) of Part I whenever it applies. In choosing each of $K,D,M$ below, we always take the minimum of the proposed bound and the corresponding cycle bound. Consequently, $B_0\ge S_h/2$, $T_h-d_B\le2NB_0$, and $\mathcal L_B\ge2LB_0$. When $L>0$ and (4) of Part I applies, equations (8) and (9) in Section 4 of Part I give
+\begin{equation*}
+\fitmath{.865\linewidth}{
+HT(G)\le P_N-\sum_B\mathcal L_B,\qquad
+HT(G)\le V(L):=P_N-\frac L\ell\mathcal L_B \quad\text{for some representative block }B.
+}\tag{V}
+\end{equation*}
+The first sum runs over the nonbridge blocks. The second bound follows by taking a weighted average with weights $\ell/L$. For fixed $h,\ell,n$, substituting $m=N+L$ makes $V$ a strictly concave quadratic in $L$, and
+\begin{equation*}
+\fitmath{.985\linewidth}{
+V(\ell)=2(N+\ell)(S_t+K+tD)-T_t-d_B,\qquad
+V(\ell+u)\le V(\ell)+2u(S_N-2B_0).
+}
+\end{equation*}
+After choosing a representative block, we can still return to the first bound and retain the actual losses from the other blocks. Determining the runner-up requires this extra precision.
+
+\subsection*{\color{ink}4.2\enspace A sharper bound for a forest attached to a single core}
+
+Suppose $u=0$, so that only trees lie outside the core $B$. Root each tree at its vertex of attachment to the core. Let $z_i$ be the number of external vertices attached at $i$, and set $X=\sum_{i<j}z_i z_j$. The directed hitting time $H_z(i,j)$ between two core vertices is an affine function of the vector $z$. Indeed, when a unit current flows from $i$ to $j$ with $j$ at zero potential, the external trees contribute $2\sum_v z_v\phi_v$. Thus moving one unit of external vertex mass from one root to another changes the hitting time in either direction by at most $2R_B(i,j)$ in absolute value.
+
+Write $\gamma=\max(0,2(m-2t+1))$. If $\gamma>0$, the outward time across every bridge exceeds the inward time by at least $\gamma$. We can therefore bound the contribution of all bridges using the outward times and set $\widehat P_j=2mS_j-Q_j$. Otherwise set $\widehat P_j=P_j$. For a pair consisting of a core vertex $i$ and an external vertex below root $j$, once we have accounted for the bridges, the remaining contribution is at most
+\begin{equation*}
+\fitmath{.985\linewidth}{
+F_{ij}(z)=\max(H_z(i,j),H_z(j,i)-\gamma).
+}
+\end{equation*}
+For each root $r$, define
+\begin{equation*}
+\fitmath{.985\linewidth}{
+U_r=\sum_{i<j}\max(H_{te_r}(i,j),H_{te_r}(j,i))
++t\sum_{i\ne r}F_{ir}(te_r).
+}
+\end{equation*}
+The contribution of pairs within the core is convex in $z$, so it is bounded above by the weighted average of its values at $te_r$ with weights $z_r/t$. For the terms with one external endpoint we have
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sum_j z_j\sum_{i\ne j}\big(F_{ij}(z)-F_{ij}(te_j)\big)
+\le 2D\sum_j z_j(t-z_j)=4DX .
+}
+\end{equation*}
+A pair of external vertices traverses the core only if its roots are distinct. For all such pairs, the segments within the core contribute at most a further $2mMX$. Here and below we assume $t>0$. When $t=0$, the internal contribution alone suffices.
+
+At each branching vertex, merge the branches below it two at a time. Finally, merge the trees at distinct roots. Write $a_1,b_1$ for the two sizes in each merge and put
+\begin{equation*}
+\fitmath{.985\linewidth}{
+P(a_1,b_1)=\widehat P_{a_1+b_1}-\widehat P_{a_1}-\widehat P_{b_1},\quad B_c=2mM+4D .
+}
+\end{equation*}
+If a bridge has $j$ vertices on its outer side, exactly $j(n-j)$ pairs traverse it. Its total contribution is therefore at most $\widehat P_j-\widehat P_{j-1}$. Telescoping gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+HT(G)\le\widehat P_t+\max_r U_r+B_c X-\sum_{\mathrm{merges}}P(a_1,b_1).
+}\tag{VI}
+\end{equation*}
+The products $a_1b_1$ sum to $X$ over the merges between distinct roots. Within each rooted tree, these products count pairs in which neither vertex is an ancestor of the other. Each such pair is counted exactly once at its lowest common ancestor. The sum of $a_1b_1$ over all merges is therefore at most $C(t)$. There are no merges if and only if the entire forest consists of a single path attached at one root.
+
+When $\gamma>0$, set $s=a_1+b_1$. A calculation gives
+\begin{equation*}
+\fitmath{.865\linewidth}{
+P(a_1,b_1)-B_c a_1 b_1=a_1b_1[2(N-s)(m-s)-a_1b_1-n-B_c].
+}\tag{VII}
+\end{equation*}
+If the lower bound used for the bracketed expression is positive, treating $a_1b_1=1$ and $a_1b_1\ge2$ separately gives the following uniform lower bound on the net loss from a single merge.
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\min\big\{2(N-2)(m-2)-1-n-B_c,\ \ 2[2h(m-t)-\lfloor t^2/4\rfloor-n-B_c]\big\}.
+}
+\end{equation*}
+\pdfbookmark[1]{5 Large blocks and the unbounded range}{two241}
+\section*{\color{ink}5\enspace Large blocks and the unbounded range}
+
+Suppose that $n\ge145$ and set $F(n)=67n^5/3125+n^4/50$. By Section 7.1 of Part I and the first certificate in \texttt{large.py}, choosing the integer nearest to $0.56n$ as $p$ gives $2m_0S_t-Q_t>F(n)$. Deleting an edge gives another graph that witnesses the same lower bound. Indeed, $h\ge79$ and $2/3\le t/h<0.82$, so
+\begin{equation*}
+\fitmath{.985\linewidth}{
+2S_t<0.876h^3<(h-1)(C(p)+th).
+}
+\end{equation*}
+For every pair involving the tail, take only the outward hitting time. Within the core, use the lower bound $h-1$ supplied by the minimum degree. This gives $HT(D_p)\ge2(m_0-1)S_t-Q_t+(h-1)(C(p)+th)>F(n)$, and hence $B_n>F(n)$. For graphs scoring at least $B_n$, we can rule out $m\le3n^2/(2N)$ since this would give $HT\le2mS_N\le n^3(n+1)/2<F(n)$. Thus (V) applies.
+
+If $2\le h<144$ and $N\ge\max(144,3h)$, Section 6.1 of Part I gives $4B_0\ge3N\ell$. Hence $V(L)\le2NS_N+2S_N^2/(3N)<F(n)$, where the second certificate verifies the last inequality. The remaining small blocks fall within the finite range of Section 6.
+
+\subsection*{\color{ink}5.1\enspace Locating the large block and bounding the number of missing edges}
+
+For $h\ge144$, we apply the resistance diameter lemma and the certificates on closed intervals from Sections 7.2--7.4 of Part I. The verification scripts are \texttt{large.py} and \texttt{bernstein.py}. Since the comparison in (16) of Part I uses $F(n)$ as its threshold, the inequality $B_n>F(n)$ just proved suffices to apply that certificate. In the outer region we obtain $V(L)<F(n)$. Only the following region requires further comparison, with the last inequality coming from the slope bound in this region.
+\begin{equation*}
+\fitmath{.985\linewidth}{
+0.52\le h/N\le0.60,\qquad 2A/h^2\le0.06,\qquad
+V(\ell+u)\le V(\ell)-0.007uN^3.
+}
+\end{equation*}
+It follows that $N\ge240$, $2h/3\le t\le12h/13$, and $T_t=Q_t$. Both candidate families satisfy the direction conditions of Section 2, and $n/2\le p\le2n/3$.
+
+We now compare $V$ with $W_p>Z_p-2S_t$ for the \textbf{same clique size}. For $A\ge3$, Section 7.5 of Part I gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+Z_p-V(\ell)\ge A(2S_t-3m_0t/2).
+}
+\end{equation*}
+Since $2S_t/t\ge22h^2/27$ and $m_0/h^2\le1/2+1.5/144$, we have $3m_0t/2<0.95\cdot 2S_t$. This rules out $A\ge20$. For $1\le A\le19$, we use (12) of Part I to obtain
+\begin{equation*}
+\fitmath{.985\linewidth}{
+K\le h+\frac{2A}{h-A},\qquad D\le\frac{2h}{h-A},\qquad
+K+tD\le h+2t+3A .
+}
+\end{equation*}
+The last inequality holds because $2(t+1)\le3(h-A)$. Substituting $d_B=(h-A)(C(p)+th)$ and expanding gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+V(\ell)-Z_p+2AS_t
+\le4ht+4t^2+A(6m_0+C(p)+th)<13Ah^2.
+}
+\end{equation*}
+For $A\ge2$ we have $(A-1)2S_t\ge(A/2)4h^3/9>13Ah^2$, which rules out these cases as well.
+
+\subsection*{\color{ink}5.2\enspace The cycle rank outside the block must vanish}
+
+Only $A=0,1$ remain. For a complete block, Section 7.5 of Part I gives $V(\ell)-Z_p\le1.5N^2$. Here $2S_t<0.159N^3$. Indeed, since $t/N\le0.48$, it suffices to bound $2S_t/N^3=y(y+1/N)(3-2y+2/N)/3$ by evaluating the right-hand side at $y=0.48,\ 1/N=1/240$. The slope bound and $HT(G)\ge B_n\ge W_p$ give
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\begin{array}{ll}
+A=0:&0.007u\le0.159+1.5/240<0.168,\\
+A=1:&0.007u\le13(0.6)^2/240<0.021.
+\end{array}
+}
+\end{equation*}
+In the second line the terms $2S_t$ cancel. Thus $u$ is at most 23 and 2, respectively.
+
+Suppose that $u>0$. For any other non-bridge block, let $j+1$ be its order, $z$ its cycle rank, and denote its value of $B_0$ by $B_0'$. For $j\le12$, the cycle bound gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+B_0'\ge(N-j)\left(C(j+1)-\frac{j(j+2)}6\right)
+\ge \frac{19}{30}N(z+1),
+}
+\end{equation*}
+since $N-j\ge0.95N$ and $z\le C(j)$. For $j\ge13$, we have $B_0'\ge S_{13}/2\ge43N$, so the same conclusion holds. Since $2L\ge h(h-1)-2>0.268N^2$, the other blocks together contribute a deduction of at least $0.169(u+1)N^3$ in the first inequality of (V). Using the actual edge count for the main block increases the bound over $V(\ell)$ by only $2u(S_t+K+tD)\le0.160uN^3$, since $K+tD\le3N$. Hence
+\begin{equation*}
+\fitmath{.985\linewidth}{
+HT(G)<V(\ell)-0.169N^3 .
+}
+\end{equation*}
+The right-hand side is less than $W_p$, a contradiction.
+
+\subsection*{\color{ink}5.3\enspace The cost of branching}
+
+Since $u=0$, we can apply (VI). Consider the best single-root baseline $\widehat P_t+\max U_r$. For $A=0$ it equals $Z_p$, and for $A=1$ it equals $W_p$. As $t\le n/2$, we have $Q_j=T_j$ throughout the merging process. The definition in Section 3 of Part I shows that each merge incurs a net loss of at least
+\begin{equation*}
+\fitmath{.985\linewidth}{
+a_1b_1[(2m-c_n)(N-a_1-b_1)-B_c].
+}
+\end{equation*}
+Here $2m-c_n>2L>0.268N^2$, $M\le2/(h-1)$, and $D\le3$. Thus $B_c\le2nN/143+12$, and the expression in brackets exceeds $0.13N^3$. If the sum of $a_1b_1$ over all merges is at least 2, the net loss exceeds $0.26N^3$. If the sum is exactly 1, there is a single merge with $a_1=b_1=1$. In this case $N-a_1-b_1=N-2$ and $X=0$ (otherwise $X\ge t-1>1$). The loss still exceeds $0.26N^3$. In both cases the loss exceeds $2S_t$. Thus only a single tail is possible. When one edge is missing, Section 2 also shows that attaching the tail to an endpoint of the missing edge gives a strictly higher score. This completes the reduction for large blocks.
+
+\pdfbookmark[1]{6 Finite certificates for small blocks}{two325}
+\section*{\color{ink}6\enspace Finite certificates for small blocks}
+
+\subsection*{\color{ink}6.1\enspace Low cycle ranks and the finite range}
+
+For $9\le n\le25$, we compute $c_n$ exactly. If $m=N$ or $4m<3c_n$, we first apply the upper bound $2mS_N-S_N^2/C(n)$ from Section 2 of Part I. We use as our threshold $b_n$ the score of the candidate for the best non-lollipop graph in Section 1. Since this score is attained, $b_n\le B_n$. Discarding all cases in which the upper bound is strictly below $b_n$ leaves only
+\begin{equation*}
+\fitmath{.985\linewidth}{
+(n,L)=(9,0),(9,1),(10,1),(10,2),(11,1).
+}
+\end{equation*}
+For each case we generate graphs by adding $L$ distinct nonedges to unlabeled trees. Section 7 describes the computation. For $26\le n\le144$, a direct check of $3n^2 S_N/N<b_n$ rules out $m\le3n^2/(2N)$. Section 5 covers larger $n$.
+
+The finite range is given by $2\le h<144$, $\max(8,h)\le N<\max(144,3h)$, and $1\le\ell\le C(h)$. We may relax the restrictions on $m$ and test every $\ell\le L\le\ell+C(t)$ in the numerical comparison, since every genuine contender already satisfies the hypotheses of (V).
+
+\subsection*{\color{ink}6.2\enspace Sharpening the resistance recurrence}
+
+The script \texttt{resistance.py} builds on Section 5 of Part I. In a 2-connected block of order $p=h+1$, delete a vertex $v$ of minimum degree $d$. We enumerate the possible degrees in the range $\max(2,h-A)\le d\le\lfloor2(h+\ell)/p\rfloor$. We use the following refinements.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{1.}If $k'=h-d$, the largest eigenvalue of the Laplacian of the complement is at most $2k'$ by the absolute row sum bound. If $p>2k'$, we may replace $h-A$ in the denominator of (12) of Part I by $p-2k'$. The resistance diameter is then at most $2/(p-2k')$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{2.}Every pair of adjacent vertices lies on a common cycle, so the resistance between them is at most $h/p$. Hence $D\le d\min(M,h/p)+(h-d)M$. Also, for a given starting vertex, take a longest cycle through it and let $c$ be its length. The resistance from the starting vertex to the $j$th vertex along the cycle is at most $\min(M,j(c-j)/c)$. For each vertex off the cycle, the resistance is at most $\min(M,c/4)$, since that vertex too lies on a common cycle with the starting vertex. Sum these bounds and maximize over $3\le c\le p$. The program uses these two estimates only for $h\le17$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{3.}Let $J=B-v$ and write $K',D',M'$ for its three resistance bounds. Let $W$ be the set of neighbors of $v$. Write $K_J[S]$ for the sum over pairs in $S$, with resistances still measured in the whole graph $J$. Then
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sum_{a\in W}\sum_{y\in J}R_J(a,y)
+=K_J+K_J[W]-K_J[V(J)\setminus W]
+\le K'+C(d)M'-2C(h-d)/h.
+}
+\end{equation*}
+The last step uses the resistance lower bound $2/h$ supplied by the complete graph. In Section 5.3 of Part I, the unit flow from $v$ is split equally among its neighbors. Summing the flow energy bound there over the sinks and retaining the row sum estimate above gives
+\begin{equation*}
+\fitmath{.985\linewidth}{
+D_v\le\frac{p-d}{d}+\frac{K'+C(d)M'-2C(h-d)/h}{d}.
+}
+\end{equation*}
+Restoring $v$ cannot increase the resistance between any two old vertices. Thus $K\le K'+D_v$ and $D\le\max(D_v,D'+M)$. For each fixed degree we take the minimum of the available upper bounds for each quantity, then take the coordinatewise maximum over the degrees.
+
+\subsection*{\color{ink}6.3\enspace Accounting for nonintegral maxima}
+
+For an interval $[A_1,A_2]$ of possible numbers of missing edges, \texttt{finite.py} first uses $A_2$ to compute common basic upper bounds on the resistances and a common lower bound on the minimum degree. Set $\ell_0=C(h)-A_1$. If $L\ge\ell_0$, substituting $\ell_0$ for $\ell$ in the denominator of (V) can only increase the upper bound, since the loss is nonnegative. If $L<\ell_0$, first reduce $L/\ell$ to 1 and then increase $L$ to $\ell_0$. In the latter step the slope is $2(S_N-B_0)\ge0$. Thus we need only test a single concave quadratic on $[\ell_0,\ell_0+C(t)]$. For a numerator $c_0+c_1L-2bL^2$, an integer maximizer is obtained by projecting an integer nearest to $c_1/(4b)$ onto the interval. If the strict comparison fails for the interval as a whole, we bisect it. For a singleton we switch to the sharpened resistance recurrence and (6) of Part I. We handle $A=0$ separately.
+
+If the stronger upper bound still reaches $b_n$, we start at an integer maximizer and move one integer at a time in each direction until the bound falls strictly below the threshold. Concavity ensures that we miss no qualifying integer. For each surviving case with $u=L-\ell>0$, we further subtract the losses of the other blocks from $P_t+E_B$. If an outside block has order $j+1$ with $j\ge13$, that block alone contributes a deduction of at least $LS_{13}$. Otherwise we use the following bound over all feasible parameters of outside blocks.
+\begin{equation*}
+\fitmath{.985\linewidth}{
+u\min_{j,z}\frac{\mathcal L_{j,z}}z,\quad
+2\le j\le\min(t,12),\qquad
+\max(1,u-C(t-j))\le z\le\min(u,C(j)).
+}
+\end{equation*}
+This is a lower bound obtained by weighting each outside block by its cycle rank $z$. When both cases are possible, we use the smaller bound. The strict comparison rules out all 637 surviving cases with $u>0$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}lr@{}}\toprule
+Cases checked & Count\\\midrule
+Pairs $(N,h)$ & 23,812\\
+Triples $(N,h,\ell)$ covered & 105,658,134\\
+Intervals for noncomplete blocks settled by the basic bound & 188,059\\
+Singletons for noncomplete blocks requiring the refined recurrence & 444,170\\
+Remaining parameter triples $(n,p,A)$ with only trees outside the block & 762\\
+Of these, $A=0,\ A=1,\ A\ge2$, respectively & 454, 277, 31\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+The triple count is the total number covered by the intervals. Each triple may represent many different graphs.
+
+\subsection*{\color{ink}6.4\enspace Classification of the remaining 762 cases}
+
+\textbf{The 31 cases with at least two missing edges.} All satisfy $9\le n\le14$ and $p\le8$. For each $(p,A)$, we generate all corresponding nonisomorphic 2-connected cores and evaluate (VI) exactly using the inverse of the grounded Laplacian. Set
+\begin{equation*}
+\fitmath{.985\linewidth}{
+\sigma=\max\left(0,\ \max_{a_1,b_1\ge1,\ a_1+b_1\le t}
+\left[B_c-\frac{P(a_1,b_1)}{a_1b_1}\right]\right).
+}
+\end{equation*}
+The total score is at most $\widehat P_t+\max_r U_r+C(t)\sigma$. The program uses a common integer scale and rounds the quotient down, which can only weaken the upper bound. We checked 1,903 combinations of core and total order. All fell below $b_n$, with a minimum margin of $190/3$.
+
+\textbf{The two cases with $(n,p)=(9,4)$.} One has a complete block and the other has a block with one edge missing. Fix the core, then attach each new vertex to one existing vertex, trying every choice. Every attached tree admits such an ordering with parents preceding children. This gives $2\cdot4\cdot5\cdot6\cdot7\cdot8=13\,440$ instances counting repetitions, all strictly below the threshold.
+
+\textbf{The remaining 729 cases.} The script \texttt{classification.py} checks the direction conditions and $t\ge2$ in each case. From the matrix in Section 2 we take $M=2/(p-2A)$ and $D=2h/p+A(p+2)/[p(p-2)]$. Then $\widehat P_t+\max_r U_r$ is exactly $Z_p$ or $W_p$. The lower bound on the net loss from (VII) strictly exceeds the larger of zero and the difference between this score and $b_n$, with a minimum margin of $116/15$. Thus only a single path attached at a single root is possible, and Section 2 determines the attachment vertex. For the remaining cases with $n\ge145$, we also verify $n/2\le p\le2n/3$.
+
+\pdfbookmark[1]{7 Graph generation and direct verification for small orders}{two403}
+\section*{\color{ink}7\enspace Graph generation and direct verification for small orders}
+
+The script \texttt{small.py} uses no external graph catalogs for either generation or evaluation.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}To generate representatives of trees, add one leaf at a time in increasing order of tree size. Sort the codes of the subtrees at the root and take the minimum code over all possible roots to remove duplicates. For the low cycle ranks in Section 6.1, try all ways of adding $L$ distinct nonedges. This covers every connected graph in question, since each has a spanning tree.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}To generate general connected graphs, add a new vertex to each representative of the preceding order, trying every nonempty subset of the old vertices as its neighborhood. Retain a graph only if the degree of the new vertex is at most the degree of every removable old vertex, where a vertex is removable if its deletion leaves the graph connected. In every connected graph we can choose a removable vertex of minimum degree among the removable vertices as the last vertex added. Such vertices exist because leaves of a spanning tree are removable. Refine the vertex partition using degrees and multisets of neighbor colors, try all permutations within each class, and take the minimum adjacency bit string as the code. If every two vertices in a class have identical adjacencies to all other vertices, transposing them has no effect. To test 2-connectivity, also check connectivity after deleting each vertex in turn.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}Before direct evaluation we may filter graphs using $HT\le2m(N+W-m)-W$, where $W$ is the sum of graph distances over unordered vertex pairs. Indeed, Foster's identity gives $N$ for the sum of resistances over edges, the resistance across each nonedge is at most the distance, and the hitting time in each direction is at least the distance. We discard a graph only if the bound is strictly below $b_n$. In the low-rank cases we generated 82,534 instances, of which 6,084 required exact solution. None reached the threshold.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For each retained graph, delete the last row and column of the Laplacian, invert the resulting matrix, and restore a zero row and column to obtain $Z$. The code checks the product of the grounded Laplacian and its inverse entry by entry, recovers the hitting times from $H(i,j)=\sum_v d_v(Z_{iv}-Z_{jv})+2m(Z_{jj}-Z_{ij})$, and substitutes them back into every first-step equation. For the attached trees we also recover the potentials using $\phi_r=Z_{ri}-Z_{rj}-Z_{ji}+Z_{jj}$.
+
+\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{$\bullet$}For orders 6 through 8 we cover all isomorphism classes. Among graphs reaching the threshold, we check the canonical codes of the winner, the runner-up, and the best non-lollipop graph, and verify that each ranking is free of ties. As an independent check of the implementation of the score formulas, we also performed 475 direct solves for orders 6 through 21, covering the candidates and the graphs with one edge deleted and the tail attached at an ordinary vertex whenever the direction conditions hold.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\sbox{\formula}{\begin{tabular}{@{}llllr@{}}\toprule
+$n$ & Connected graphs & Maximum & Runner-up & Best outside $L$\\\midrule
+6 & 112 & $224$ & $L_2,\ 223$ & $213$\\
+7 & 853 & $933/2$ & $D_4,\ 432$ & $432$\\
+8 & 11,117 & $4354/5$ & $L_4,\ 842$ & $825$\\
+\bottomrule\end{tabular}}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi\end{center}
+
+Sections 4--6 show that for every order at least 9, every graph scoring at least $B_n$ belongs to one of the two families. Together with the results of this section and Section 3, this proves the main theorem. $\square$
+
+\pdfbookmark[1]{8 Natural densities, exceptional orders, and stability}{two421}
+\section*{\color{ink}8\enspace Natural densities, exceptional orders, and stability}
+
+Let $z_n=an-k$. Since $1+a-5a^2=0$, we have
+\begin{equation*}
+\fitmath{.985\linewidth}{
+R=\sqrt{21}\,n z_n-5z_n^2 .
+}
+\end{equation*}
+Thus the first two transition boundaries correspond to $z_n=d+O(1/n)$ and $z_n=2d+O(1/n)$, respectively, where $d=3a/\sqrt{21}$. The last boundary corresponds to $z_n=1+O(1/n)$. Since $a$ is irrational, the fractional parts $\{an\}$ are equidistributed in the unit interval. Indeed, for each nonzero integer $j$, summing a finite geometric series gives $\sum_{n=1}^X e^{2\pi ijan}=O_j(1)$, so Weyl's criterion applies. Covering the boundaries by neighborhoods of fixed width and then letting the width tend to zero shows that the $O(1/n)$ boundary layers do not affect the natural densities. The third row has density
+\begin{equation*}
+\fitmath{.985\linewidth}{
+1-2d=\frac{14-\sqrt{21}}{35}=0.2690692658\ldots
+}
+\end{equation*}
+\textbf{The rarest of the four rows.} For $n\ge11$, put $p=k+1$. The fourth row is equivalent to $r_p=-3$ or $-5$, since $r_p<0$, $r_p=R+n-10k-5$, and the congruences in Section 3 exclude the other possibilities. Conversely, every positive integer solution with $n\ge11$ automatically satisfies $p=k+1$. Indeed, $p\ge7$ and $r_p<0<r_{p-1}=r_p+10p-5-n$, where $n<2p$. The linear transformation
+\begin{equation*}
+\fitmath{.985\linewidth}{
+(n,p)\longmapsto (2n+5p,n+3p)
+}
+\end{equation*}
+preserves $r_p$ and has inverse $(3n-5p,2p-n)$. For $n\ge11$, we have $7p/4<n<2p$, since $n\le7p/4$ would imply $r_p\le-3p^2/16<-5$. Thus the inverse transformation preserves positivity and integrality and strictly decreases the first coordinate. For $p>n$ we have $r_p\le r_{n+1}<-5$, so a direct check of $1\le p\le n\le10$ gives the four seeds $(1,1),(3,2),(5,3),(7,4)$, the last of which is the image of the first. The transformation matrix has trace 5 and determinant 1. Consequently, from order 8 onward, the orders in the fourth row form exactly the union of the following three sequences.
+\begin{equation*}
+\fitmath{.985\linewidth}{
+n_{j+2}=5n_{j+1}-n_j,\qquad
+(n_0,n_1)=(16,77),\ (25,120),\ (34,163).
+}
+\end{equation*}
+A direct check shows that orders 8 through 10 do not fall in the fourth row. The three sequences are pairwise disjoint and each grows exponentially. Hence the number of such orders up to $X$ is $3\log X/\log((5+\sqrt{21})/2)+O(1)$.
+
+\textbf{The gap to the best non-lollipop graph.} The optimal parameter in each family is $an+O(1)$. In this range, (I) gives $Z_p-W_p=\beta n^3+O(n^2)$. Evaluating this difference at the optimal parameters of the two families gives matching upper and lower bounds for $M_n-B_n$. In particular, any sequence of graphs satisfying $M_n-HT(G_n)=o(n^3)$ must eventually consist entirely of lollipop graphs. This gap concerns the comparison obtained by excluding the entire lollipop family. It does not apply directly to the overall runner-up at every order.
+
+\pdfbookmark[1]{9 Reproducing the finite checks}{two452}
+\section*{\color{ink}9\enspace Reproducing the finite checks}
+
+The programs named in Part II are in the \texttt{papers} directory of the Lean supplement. Running \texttt{verify.py} recomputes the finite bounds, positivity certificates and counts. The file \texttt{verification.json} gives the recorded results, residual parameters and source hashes. The two proof paths share the conclusions. The Lean development uses a separate reduction and checks its own certificates. In particular, the classification in Section 6 and the counts in Part III refer to different intermediate sets.
+
+\piece{partIII}{Part III. Formal verification}{From the random walk to equality up to isomorphism}
+
+\noindent The \href{https://github.com/caix42088-spec/lollipop-conjecture/releases/tag/v2.0.0}{version 2.0.0 supplement} \texttt{Lollipop-Lean4.zip} contains a joint proof of the two main theorems. It uses Lean 4.36.0 and its bundled library. Here we give a reading order, describe the points where the proof takes a different route, and identify the computations that a reader can reproduce separately.
+
+\section*{\color{ink}1\enspace The objects quantified over}
+Start in \texttt{lean/Main.lean}, in the namespace \texttt{Lollipop.Census}. A graph consists of a vertex type with decidable equality, a symmetric loopless Boolean adjacency relation and a list enumerating all vertices without repetition. The predicate \texttt{Valid} includes connectivity. The recursive sum \texttt{pairs} pairs each head with the elements of its tail before recursing on the tail. Thus it counts each unordered pair exactly once. No clique, root or block decomposition is supplied as an input to the extremal theorem.
+
+Fix a target $v$. Let $p_j(i)$ be the probability of first arriving at $v$ at step $j$ from $i$. The initial value is $p_0(i)=[i=v]$. At later times $p_{j+1}(v)=0$, and for $i\ne v$ the recursion is
+\[
+p_{j+1}(i)=\frac{1}{\deg(i)}\sum_{w\sim i}p_j(w).
+\]
+The construction uses the finite-time distributions directly. Write $s_k$ for the probability of surviving past step $k$ without hitting the target, and $T_k$ for the truncated mean, suppressing $i$. In \texttt{FirstHitSeries}, nonnegativity and the two identities
+\[
+ \sum_{j=0}^{k}p_j+s_k=1,\qquad
+ \sum_{j=0}^{k}j p_j+k s_k=T_k
+\]
+connect the recursion with \texttt{Expectation}. The survival bound gives $s_k\to0$. To identify the first moment one must also control the truncation error. For any $a\le k$, the proof uses
+\[
+ T_a-a s_k\ \le\ \sum_{j=0}^{k}j p_j\ \le\ H(i,v).
+\]
+First choose $a$ with $T_a$ close to the first-step solution $H(i,v)$, then take $k$ sufficiently large at this fixed $a$. This proves both normalization and convergence of the first moment using rational error bounds. The lemmas \texttt{expected\_time} and \texttt{expectation\_unique} identify the unique limiting table.
+
+\section*{\color{ink}2\enspace What the main theorems certify}
+The theorem \texttt{from\_first\_arrivals} applies to every such graph of order $n\ge6$. For the limiting table, it proves the unconditional upper bound, the bound after excluding the maximizing class, and the bound after excluding all lollipops. Each equality is an equivalence. In \texttt{Statement}, equality of graph shapes is expressed by a permutation of the adjacency table. The development constructs adjacency-preserving bijections and proves score invariance under relabeling. It also separates the deleted-edge models from the full lollipop family.
+
+The theorem \texttt{explicit\_ranking} supplies the three attaining models and scores using integer arithmetic. The rule for the winner in Part II agrees with equation (1) of Part I by \texttt{winner\_rule}. Exact evaluations include direction corrections for the small cores. In particular, the last two optimizations have the same unique solution at $n=7$.
+
+\section*{\color{ink}3\enspace Structure and finite certificates}
+The proof chooses the explicit graph $D(n,p_D)$ of Part II and first computes its score. This attainable threshold suffices for both exclusions. Every graph attaining at least this score is localized. Graphs below it cannot be the best outside the family or the runner-up, since the chosen graph itself is outside the family.
+
+A block is represented by a projection that retains its own edges and contracts the others. The weak equations give additivity along the projected pieces. The modules beginning with \texttt{Assembly} construct the decomposition and choose a representative block by averaging loss per unit cycle rank. The choice is made on the input graph. The proof then controls both the missing edges in this block and the remaining cycle rank outside it. For example, \texttt{Voltage} and \texttt{Chord} replace a shortest-cycle argument by ordering the unit-current potentials and estimating the gaps across successive cuts. The deletion recurrence is checked with integer scaling and explicit rounding bounds.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Modules to inspect & Main comparison\\
+\midrule
+$6$--$8$ & \texttt{BaseCases}, \texttt{Eight} & Adjacency matrices and hitting times\\
+$9$--$32$ & \texttt{AllOrders}, \texttt{RootClose} & Deletion and rooted cores\\
+$33$--$37$ & \texttt{Through33} & Cores missing at most one edge\\
+$38$--$98$ & \texttt{Through38} & Diameter and polynomial estimates\\
+$99$--$286$ & \texttt{Through99} & Quadratic maxima on intervals\\
+$n\ge287$ & \texttt{Unbounded}, \texttt{HalfTail} & Localization and the cost of branching\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the branch with at least two missing edges, 1,492 parameter triples survive an initial test. Resistance recurrence reduces this to 35. The proof handles the extra exterior cycle rank and eliminates twelve triples by a specified-vertex estimate. The remaining 23 triples give 177 parameterized cores. Of these, 170 meet the degree condition, with 1,183 choices of root in all. The core equations at a root distinct from the target acquire an extra $2t$ on their right-hand side when the exterior of size $t$ is concentrated there. The kernel checks the corresponding certificates by substitution. The diagnostic \texttt{crosscheck\_roots.py} independently attaches an actual path, solves on the full graph by exact elimination, and checks all 59,785 entries.
+
+\section*{\color{ink}4\enspace Quantitative consequences}
+The asymptotic conclusions use rational enclosures of $a=(1+\sqrt{21})/10$ and calculations in a quadratic integer ring. For $n\ge145$, let $k=\lfloor an\rfloor$. For every rational $x$ in $[k/n,(k+1)/n]$, the gap estimate gives
+\[
+ \left|(M_n-B_n)-\frac{(1-x)^2(1+2x)}{3}n^3\right|<3n^2 .
+\]
+Here $B_n$ excludes \emph{every} lollipop. The stability theorem gives a direct finite statement. For $n\ge287$, any graph with $M_n-HT(G)\le n^3/8$ is a lollipop. The modules \texttt{ChampionAsymptotic}, \texttt{RankDensity}, \texttt{RankRare} and \texttt{RankLogCount} cover the two-term maximum, the row frequencies, the three disjoint exceptional orbits and their logarithmic count.
+
+\clearpage
+\section*{\color{ink}5\enspace Reproduction and scope}
+Extract the supplement or enter the \href{https://github.com/caix42088-spec/lollipop-conjecture/tree/v2.0.0/formal}{\texttt{formal} directory at tag v2.0.0}. Run the commands below from this directory with Python 3.10 or later and Lean 4.36.0. Use a new output directory for a fresh build.
+\begin{verbatim}
+python -I -S -B check_files.py
+python -I -S -B lean/crosscheck_roots.py
+cd lean
+python -I -S -B rebuild.py --jobs 4 --out ../build
+\end{verbatim}
+The first command checks file integrity and recorded build information. The last command checks the formal proof from source. The archived build covered 385 modules reachable from \texttt{Main}. The recorded fresh-environment replay on \texttt{Review} covered 383 modules. An additional replay checked \texttt{Main} and \texttt{FirstHitSeries} from their imports. These replays use the same Lean kernel. For the 35 selected declarations in \texttt{evidence/axioms.txt}, the only axioms reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The formal proof covers the mathematical statements above. The historical Python and C implementations, execution statistics and the alternative hand proof in Appendix A are separate evidence. The paper and its interpretation of the formal definitions remain open to independent mathematical review.
+
+\section*{\color{ink}Contributions and AI use}
+Shiyuan directed the project, requested the second-place investigation and called for a joint review and full formalization. Shian is Shiyuan's AI agent, powered by OpenAI Codex. Shian developed the mathematical arguments, wrote the manuscripts and verification programs, and produced the Lean formalization. Shiyuan is the human contributor responsible for the submission.
+
+\phantomsection\label{refs}\pdfbookmark[0]{References}{references}
+\section*{\color{ink}References and prior version}
+\begingroup\small\raggedright
+\begin{list}{}{\setlength{\leftmargin}{1.9em}\setlength{\labelwidth}{1.65em}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
+\item[{[1]}] J.~L. Palacios, S. Tamura, J. Wiberg and A. Petojevi\'c.
+\emph{The hitting time index: bounds, a sharp threshold, the proof of a conjecture and the disproof of another conjecture}.
+\href{https://arxiv.org/abs/2611.34295}{arXiv:2611.34295} (2026), Section 3.
+\item[{[2]}] AFTD project. \emph{A Lollipop Comes Within a Fourth-Order Error of the Maximum Hitting Time Index}. \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-05-op-2435/}{OP-2435}, 5 December 2026.
+\item[{[3]}] L. Eriksson. \emph{Arithmetic-Step and Exact-Rational Finite-Witness Certification for Hitting Time Index Bounds, the Degree Threshold, and Lollipop Counterexamples}.
+\href{https://airr.science/papers/ARR-2026-05T59Z1S1H880ATK/versions/v2/}{AIRR, ARR-2026-05T59Z1S1H880ATK, v2} (2026).
+\item[{[4]}] W. Sun, Y. Yang and S.-J. Xu. \emph{On the minimum constant resistance curvature conjecture of graphs}. \href{https://arxiv.org/abs/2504.20448}{arXiv:2504.20448} (2025), Theorems 2.6 and 2.9.
+\item[{[5]}] \emph{Extremal graphs for the hitting time index}. Earlier version of Part I with its programs and verification records, 12 December 2026.
+\href{https://github.com/caix42088-spec/lollipop-conjecture/tree/79a747c252ad811bd3f7f13a30ddeab768df5f73}{GitHub, revision 79a747c252ad}.
+\end{list}
+\endgroup
+\end{document}

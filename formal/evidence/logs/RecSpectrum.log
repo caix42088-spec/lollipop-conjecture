@@ -1,0 +1,2 @@
+'Lollipop.Assembly.complete_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]

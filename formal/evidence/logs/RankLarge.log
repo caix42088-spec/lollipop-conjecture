@@ -1,0 +1,4 @@
+'Lollipop.Assembly.Selected.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Selected.contender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Contender.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Selected.large_control' depends on axioms: [propext, Classical.choice, Quot.sound]

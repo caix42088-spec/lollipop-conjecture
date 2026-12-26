@@ -1,0 +1,3 @@
+'Lollipop.Assembly.Forest.correction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.route_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.combined' depends on axioms: [propext, Classical.choice, Quot.sound]

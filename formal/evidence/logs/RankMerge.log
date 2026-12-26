@@ -1,0 +1,3 @@
+'Lollipop.Assembly.Forest.merge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.finite_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.large_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Lollipop.Reduction.improved_deduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Reduction.half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Reduction.tail_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Reduction.beta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Reduction.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]

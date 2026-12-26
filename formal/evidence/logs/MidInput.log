@@ -1,0 +1,3 @@
+'Lollipop.Medium.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Medium.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Medium.ps_le' depends on axioms: [propext, Classical.choice, Quot.sound]

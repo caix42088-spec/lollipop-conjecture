@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Residual.cast_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Residual.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]

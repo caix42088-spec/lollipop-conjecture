@@ -1,0 +1,2 @@
+'Lollipop.Shorter.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Shorter.range_control' depends on axioms: [propext, Classical.choice, Quot.sound]

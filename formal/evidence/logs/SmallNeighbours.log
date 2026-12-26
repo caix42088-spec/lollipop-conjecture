@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Short.dense_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Short.nine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

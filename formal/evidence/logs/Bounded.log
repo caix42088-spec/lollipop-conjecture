@@ -1,0 +1,2 @@
+'Lollipop.Assembly.wide_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Core.complete_model' depends on axioms: [propext, Classical.choice, Quot.sound]

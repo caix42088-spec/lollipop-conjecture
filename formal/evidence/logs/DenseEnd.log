@@ -1,0 +1,1 @@
+'Lollipop.Assembly.dense_end' depends on axioms: [propext, Classical.choice, Quot.sound]

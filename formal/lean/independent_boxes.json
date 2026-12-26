@@ -1,0 +1,193 @@
+{
+  "lollipop lower": "positive",
+  "tail": "positive",
+  "left small": [
+    [
+      0,
+      505,
+      0,
+      20,
+      "quadratic"
+    ],
+    [
+      0,
+      505,
+      20,
+      100,
+      "quadratic"
+    ],
+    [
+      505,
+      520,
+      0,
+      20,
+      "negative slope"
+    ],
+    [
+      505,
+      520,
+      20,
+      100,
+      "quadratic"
+    ]
+  ],
+  "left large": [
+    [
+      0,
+      520,
+      100,
+      1000,
+      "quadratic"
+    ]
+  ],
+  "right small": [
+    [
+      600,
+      1000,
+      0,
+      100,
+      "negative slope"
+    ]
+  ],
+  "right large": [
+    [
+      600,
+      700,
+      100,
+      350,
+      "negative slope"
+    ],
+    [
+      600,
+      700,
+      350,
+      550,
+      "quadratic"
+    ],
+    [
+      600,
+      700,
+      550,
+      750,
+      "quadratic"
+    ],
+    [
+      600,
+      700,
+      750,
+      1000,
+      "quadratic"
+    ],
+    [
+      700,
+      900,
+      100,
+      350,
+      "negative slope"
+    ],
+    [
+      700,
+      900,
+      350,
+      550,
+      "negative slope"
+    ],
+    [
+      700,
+      900,
+      550,
+      750,
+      "quadratic"
+    ],
+    [
+      700,
+      900,
+      750,
+      1000,
+      "quadratic"
+    ],
+    [
+      900,
+      1000,
+      100,
+      350,
+      "negative slope"
+    ],
+    [
+      900,
+      1000,
+      350,
+      550,
+      "negative slope"
+    ],
+    [
+      900,
+      1000,
+      550,
+      750,
+      "negative slope"
+    ],
+    [
+      900,
+      1000,
+      750,
+      1000,
+      "quadratic"
+    ]
+  ],
+  "middle small": [
+    [
+      520,
+      540,
+      60,
+      100,
+      "quadratic"
+    ],
+    [
+      540,
+      600,
+      60,
+      100,
+      "negative slope"
+    ]
+  ],
+  "middle large": [
+    [
+      520,
+      570,
+      100,
+      320,
+      "quadratic"
+    ],
+    [
+      520,
+      570,
+      320,
+      1000,
+      "quadratic"
+    ],
+    [
+      570,
+      600,
+      100,
+      320,
+      "negative slope"
+    ],
+    [
+      570,
+      600,
+      320,
+      1000,
+      "quadratic"
+    ]
+  ],
+  "near": [
+    [
+      520,
+      600,
+      0,
+      60,
+      "near"
+    ]
+  ]
+}

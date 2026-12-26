@@ -1,0 +1,4 @@
+'Lollipop.Rank.Near.secondary_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.exterior_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.branch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.branch_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

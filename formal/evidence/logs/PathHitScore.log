@@ -1,0 +1,3 @@
+'Lollipop.Graph.PathHit.HT_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.outward_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.outward_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+replaying FirstHitSeries
+replaying Main
+leanchecker -v Main FirstHitSeries, exit code 0, seconds 2.5003528

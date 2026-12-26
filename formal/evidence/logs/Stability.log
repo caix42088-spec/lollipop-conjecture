@@ -1,0 +1,2 @@
+'Lollipop.Census.gap_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.stable_of_claims' depends on axioms: [propext, Classical.choice, Quot.sound]

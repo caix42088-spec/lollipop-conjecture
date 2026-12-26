@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Forest.zero_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.one_missing' depends on axioms: [propext, Classical.choice, Quot.sound]

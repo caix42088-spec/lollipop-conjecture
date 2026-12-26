@@ -1,0 +1,6 @@
+'Lollipop.Census.unbounded_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.large_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.proved_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.from_bounded_tasks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Lollipop.Exterior.long_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Exterior.tail_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Exterior.rounded_target' depends on axioms: [propext, Classical.choice, Quot.sound]

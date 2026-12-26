@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Short.wiener_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Short.dense_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]

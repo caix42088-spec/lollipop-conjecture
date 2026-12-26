@@ -1,0 +1,1 @@
+'Lollipop.Assembly.Selected.medium_radius30' depends on axioms: [propext, Classical.choice, Quot.sound]

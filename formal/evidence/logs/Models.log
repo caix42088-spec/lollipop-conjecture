@@ -1,0 +1,5 @@
+'Lollipop.Graph.model_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.model_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.model_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.model_step_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.deleted_not_lollipop' depends on axioms: [propext, Classical.choice, Quot.sound]

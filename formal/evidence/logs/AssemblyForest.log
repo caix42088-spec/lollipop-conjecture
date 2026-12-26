@@ -1,0 +1,5 @@
+'Lollipop.Assembly.Forest.fibre_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.actual_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.single_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.to_one_root' depends on axioms: [propext, Classical.choice, Quot.sound]

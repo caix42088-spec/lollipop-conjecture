@@ -1,0 +1,1 @@
+'Lollipop.Assembly.tiny_no_extra' depends on axioms: [propext, Classical.choice, Quot.sound]

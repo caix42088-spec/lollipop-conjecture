@@ -1,0 +1,13 @@
+generate.py 7 ok
+generate.py cases ok
+eight.py ok
+midgen.py ok
+lowergen.py ok
+shortergen.py ok
+compactgen.py ok
+precisegen.py ok
+recgen.py ok
+sparsegen.py ok
+rootgen.py ok
+domain_gen.py ok
+Lean sources matched after newline normalization: 171

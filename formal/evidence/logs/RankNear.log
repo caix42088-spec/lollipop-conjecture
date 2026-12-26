@@ -1,0 +1,4 @@
+'Lollipop.Rank.Near.high_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.small_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.clique_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Near.deleted_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]

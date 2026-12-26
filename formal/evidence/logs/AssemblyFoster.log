@@ -1,0 +1,4 @@
+'Lollipop.Assembly.voltage_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.block_foster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.kirchhoff_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]

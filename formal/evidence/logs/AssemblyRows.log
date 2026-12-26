@@ -1,0 +1,3 @@
+'Lollipop.Assembly.row_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.kirchhoff_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.half' depends on axioms: [propext, Classical.choice, Quot.sound]

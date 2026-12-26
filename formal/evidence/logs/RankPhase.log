@@ -1,0 +1,1 @@
+'Lollipop.Rank.Phase.phase_switch' depends on axioms: [propext, Classical.choice, Quot.sound]

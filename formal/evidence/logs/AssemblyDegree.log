@@ -1,0 +1,4 @@
+'Lollipop.Assembly.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.rank_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.rank_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.degree_delta' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'Lollipop.Assembly.Variation.from_left' depends on axioms: [propext, Classical.choice, Quot.sound]

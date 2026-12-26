@@ -1,0 +1,2 @@
+'Lollipop.Rank.Rare.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Rare.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Lollipop.Graph.PathHit.tail_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.exact_outward' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Lollipop.Comparison.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Comparison.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Comparison.many_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Comparison.small_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Comparison.clique_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

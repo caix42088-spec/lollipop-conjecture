@@ -1,0 +1,2 @@
+'Lollipop.Graph.PathHit.complete_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.time_diff' depends on axioms: [propext, Classical.choice, Quot.sound]

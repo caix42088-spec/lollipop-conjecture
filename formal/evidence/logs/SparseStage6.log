@@ -1,0 +1,1 @@
+'Lollipop.SparseCore.stage6' depends on axioms: [propext, Quot.sound]

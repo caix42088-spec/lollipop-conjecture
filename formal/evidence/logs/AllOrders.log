@@ -1,0 +1,3 @@
+'Lollipop.Census.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

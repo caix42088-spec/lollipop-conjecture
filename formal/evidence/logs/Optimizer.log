@@ -1,0 +1,2 @@
+'Lollipop.unique_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.small_values' does not depend on any axioms

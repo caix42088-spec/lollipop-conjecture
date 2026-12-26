@@ -1,0 +1,3 @@
+'Lollipop.Graph.PathHit.Correction.deleted_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.Correction.rounded_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.Correction.outside_target' depends on axioms: [propext, Classical.choice, Quot.sound]

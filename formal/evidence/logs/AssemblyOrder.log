@@ -1,0 +1,2 @@
+'Lollipop.Assembly.line_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.two_cross' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Core.ordinary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Core.deleted_model' depends on axioms: [propext, Classical.choice, Quot.sound]

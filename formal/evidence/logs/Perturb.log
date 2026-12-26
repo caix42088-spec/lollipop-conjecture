@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Perturb.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Perturb.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]

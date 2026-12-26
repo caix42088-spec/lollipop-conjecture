@@ -1,0 +1,2 @@
+'Lollipop.SparseCore.exact_concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.SparseCore.two_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]

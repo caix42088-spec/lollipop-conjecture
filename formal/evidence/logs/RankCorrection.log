@@ -1,0 +1,4 @@
+'Lollipop.Rank.SmallOrder.tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.SmallOrder.Dvalue_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.SmallOrder.Lbase_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.SmallOrder.Dbase_int' depends on axioms: [propext, Classical.choice, Quot.sound]

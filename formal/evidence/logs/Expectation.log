@@ -1,0 +1,4 @@
+'Lollipop.Census.WalkLaw.tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.WalkLaw.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.WalkLaw.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.WalkLaw.eventual_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

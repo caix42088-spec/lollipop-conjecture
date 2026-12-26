@@ -1,0 +1,4 @@
+'Lollipop.Graph.PathHit.L_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.D_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.L_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Graph.PathHit.D_band' depends on axioms: [propext, Classical.choice, Quot.sound]

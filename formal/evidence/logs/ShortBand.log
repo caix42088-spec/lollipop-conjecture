@@ -1,0 +1,2 @@
+'Lollipop.Assembly.shortband_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.shortband_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]

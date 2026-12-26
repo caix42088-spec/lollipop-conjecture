@@ -1,0 +1,4 @@
+'Lollipop.Local.Qstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Local.merge_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Local.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Local.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

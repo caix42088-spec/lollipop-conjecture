@@ -1,0 +1,1 @@
+'Lollipop.Assembly.Residual.covered' depends on axioms: [propext, Quot.sound]

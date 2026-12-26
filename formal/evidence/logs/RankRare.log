@@ -1,0 +1,4 @@
+'Lollipop.Rank.Rare.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Rare.interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Rare.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Rank.Rare.runner_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]

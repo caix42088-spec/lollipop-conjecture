@@ -1,0 +1,3 @@
+'Lollipop.Census.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]

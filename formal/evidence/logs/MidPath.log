@@ -1,0 +1,3 @@
+'Lollipop.Medium.cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Medium.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Medium.tax_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

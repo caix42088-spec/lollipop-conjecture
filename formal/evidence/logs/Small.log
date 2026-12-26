@@ -1,0 +1,2 @@
+'Lollipop.Census.order6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Census.order7' depends on axioms: [propext, Classical.choice, Quot.sound]

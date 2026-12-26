@@ -1,0 +1,2 @@
+'Lollipop.Assembly.Clip.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.middle_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]

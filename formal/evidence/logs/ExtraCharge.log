@@ -1,0 +1,8 @@
+ExtraCharge.lean:136:43: warning: Variable name `cov` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cov
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Lollipop.Assembly.one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.total_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]

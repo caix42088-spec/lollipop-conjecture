@@ -1,0 +1,2 @@
+'Lollipop.Assembly.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]

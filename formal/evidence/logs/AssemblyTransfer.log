@@ -1,0 +1,4 @@
+'Lollipop.Assembly.Forest.inner_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.linear_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.Forest.charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

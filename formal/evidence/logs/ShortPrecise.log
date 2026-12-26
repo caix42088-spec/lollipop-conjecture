@@ -1,0 +1,2 @@
+'Lollipop.Assembly.short_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.Assembly.short_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Lollipop.RecSpec.checked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lollipop.RecSpec.residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
